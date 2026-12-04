@@ -1,5 +1,28 @@
 [
   {
+    "key": "youtube:_yGY44mViOY",
+    "platform": "youtube",
+    "id": "_yGY44mViOY",
+    "url": "https://www.youtube.com/watch?v=_yGY44mViOY",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/_yGY44mViOY?autoplay=1&rel=0&playsinline=1",
+    "title": "Why a Regular USB-C Cable WON'T Run Your Studio Display (Anker Thunderbolt 5 Review)",
+    "description": "There's a lot of confusion here: a regular USB-C cable and a Thunderbolt cable look the same, but only one will run an Apple Studio Display. In this video I plug in the USB-C cable that came with my phone (power only, no picture), then the Anker Prime Thunderbolt 5 cable, which lights the display right up and charges my MacBook at the same time. I've been using it for about six months and it's been flawless, for a lot less than Apple's cable. \n\nMy one complaint: it's too short. I bought the longest one Anker makes and still had to scoot my laptop stand over.\n\nWhat I cover:\n\nUSB-C vs Thunderbolt: what's the difference\nHow to find the Thunderbolt port on the back of the Studio Display\nLive test: regular USB-C cable vs the Anker\nPrice vs Apple's cable\nThe one thing I'd change\n\nAnker Prime Thunderbolt 5 Cable: https://link.amazon/B0e1WKaWF\nAs an Amazon Associate I earn from qualifying purchases.\n\n#studio #Thunderbolt5 #Anker #MacSetup #DeskSetup #USBC #MacBookPro",
+    "publishedAt": "2026-12-03T12:00:27Z",
+    "durationSec": 138,
+    "thumbVertical": null,
+    "thumbWide": "https://i.ytimg.com/vi/_yGY44mViOY/maxresdefault.jpg",
+    "thumb": "https://i.ytimg.com/vi/_yGY44mViOY/maxresdefault.jpg",
+    "vertical": false,
+    "stats": {
+      "views": 6,
+      "likes": 1,
+      "comments": 1,
+      "shares": null
+    },
+    "firstSeen": "2026-12-04",
+    "lastSeen": "2026-12-04"
+  },
+  {
     "key": "youtube:Xu9EFlc5eos",
     "platform": "youtube",
     "id": "Xu9EFlc5eos",
@@ -20,7 +43,7 @@
       "shares": null
     },
     "firstSeen": "2026-12-03",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:vrFtAZWQeiE",
@@ -37,13 +60,13 @@
     "thumb": "https://i.ytimg.com/vi/vrFtAZWQeiE/maxresdefault.jpg",
     "vertical": true,
     "stats": {
-      "views": 86,
+      "views": 107,
       "likes": 1,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-12-03",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:LuTqLgK_njk",
@@ -60,13 +83,13 @@
     "thumb": "https://i.ytimg.com/vi/LuTqLgK_njk/maxresdefault.jpg",
     "vertical": true,
     "stats": {
-      "views": 639,
-      "likes": 9,
+      "views": 984,
+      "likes": 17,
       "comments": 2,
       "shares": null
     },
     "firstSeen": "2026-12-01",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:UPETl3rrKT8",
@@ -83,13 +106,13 @@
     "thumb": "https://i.ytimg.com/vi/UPETl3rrKT8/maxresdefault.jpg",
     "vertical": false,
     "stats": {
-      "views": 5,
+      "views": 6,
       "likes": 0,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-12-01",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:LsYAsCrY2xs",
@@ -106,13 +129,13 @@
     "thumb": "https://i.ytimg.com/vi/LsYAsCrY2xs/maxresdefault.jpg",
     "vertical": false,
     "stats": {
-      "views": 22,
+      "views": 39,
       "likes": 0,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-12-01",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:Oj87_tEtZB0",
@@ -135,7 +158,7 @@
       "shares": null
     },
     "firstSeen": "2026-12-01",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:Jl2BxqtB2Kw",
@@ -152,13 +175,13 @@
     "thumb": "https://i.ytimg.com/vi/Jl2BxqtB2Kw/maxresdefault.jpg",
     "vertical": true,
     "stats": {
-      "views": 152,
+      "views": 160,
       "likes": 0,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-12-01",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:CHMi2xxzmyI",
@@ -175,13 +198,13 @@
     "thumb": "https://i.ytimg.com/vi/CHMi2xxzmyI/maxresdefault.jpg",
     "vertical": false,
     "stats": {
-      "views": 1,
+      "views": 2,
       "likes": 1,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-12-01",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:GqPhI1RUpmw",
@@ -198,13 +221,13 @@
     "thumb": "https://i.ytimg.com/vi/GqPhI1RUpmw/maxresdefault.jpg",
     "vertical": true,
     "stats": {
-      "views": 148,
+      "views": 149,
       "likes": 4,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-12-01",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:KOe9BoYVg6o",
@@ -221,13 +244,13 @@
     "thumb": "https://i.ytimg.com/vi/KOe9BoYVg6o/maxresdefault.jpg",
     "vertical": false,
     "stats": {
-      "views": 2,
+      "views": 3,
       "likes": 1,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-12-01",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:TvFW5P04z18",
@@ -250,7 +273,7 @@
       "shares": null
     },
     "firstSeen": "2026-12-01",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:ZDgz-t3XPsE",
@@ -267,13 +290,13 @@
     "thumb": "https://i.ytimg.com/vi/ZDgz-t3XPsE/maxresdefault.jpg",
     "vertical": true,
     "stats": {
-      "views": 125,
+      "views": 127,
       "likes": 0,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-11-23",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:jXWHcQHy_0c",
@@ -296,7 +319,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-20",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:zzTYuWSwqp4",
@@ -319,7 +342,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-20",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:iKq_eJEb90Y",
@@ -342,7 +365,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-20",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:Qdho-kP0WUo",
@@ -359,13 +382,13 @@
     "thumb": "https://i.ytimg.com/vi/Qdho-kP0WUo/maxresdefault.jpg",
     "vertical": false,
     "stats": {
-      "views": 42,
+      "views": 44,
       "likes": 0,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-11-19",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:1GZCIxVMCCI",
@@ -388,7 +411,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-18",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:ttBVwCVh6tQ",
@@ -411,7 +434,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-17",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:qHN8ouOlj2c",
@@ -434,7 +457,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-17",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:w50AFYufhE0",
@@ -451,13 +474,13 @@
     "thumb": "https://i.ytimg.com/vi/w50AFYufhE0/maxresdefault.jpg",
     "vertical": true,
     "stats": {
-      "views": 366,
+      "views": 372,
       "likes": 1,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-11-16",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:6jzzEe7r8-U",
@@ -474,13 +497,13 @@
     "thumb": "https://i.ytimg.com/vi/6jzzEe7r8-U/maxresdefault.jpg",
     "vertical": false,
     "stats": {
-      "views": 75,
+      "views": 79,
       "likes": 0,
       "comments": 1,
       "shares": null
     },
     "firstSeen": "2026-11-16",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:fJu_WS_CqUg",
@@ -503,7 +526,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-13",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:bGGMseXP6pI",
@@ -526,7 +549,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-13",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:3mkglrhgq1A",
@@ -549,7 +572,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-12",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:lqs17HPx0Tk",
@@ -572,7 +595,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-12",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7707104077964004622",
@@ -594,7 +617,7 @@
     },
     "manual": true,
     "firstSeen": "2026-11-11",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:OnkOaFSEE5U",
@@ -611,13 +634,13 @@
     "thumb": "https://i.ytimg.com/vi/OnkOaFSEE5U/maxresdefault.jpg",
     "vertical": false,
     "stats": {
-      "views": 12,
+      "views": 13,
       "likes": 0,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-11-11",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:9HiE5h7Jlv0",
@@ -640,7 +663,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-11",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:6DN5yWg-5Jk",
@@ -657,13 +680,13 @@
     "thumb": "https://i.ytimg.com/vi/6DN5yWg-5Jk/maxresdefault.jpg",
     "vertical": false,
     "stats": {
-      "views": 195,
+      "views": 206,
       "likes": 0,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-11-11",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:k-ew2KCrDdo",
@@ -686,7 +709,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-10",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:1KQNAnmSCr4",
@@ -709,7 +732,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-10",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:49hdXoBtkCw",
@@ -732,7 +755,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-10",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:0ZwFeg0qlUU",
@@ -755,7 +778,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-10",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7706044594277993741",
@@ -777,7 +800,7 @@
     },
     "manual": true,
     "firstSeen": "2026-11-10",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7706031753093319949",
@@ -799,7 +822,7 @@
     },
     "manual": true,
     "firstSeen": "2026-11-10",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:pgPxMIUEno4",
@@ -822,7 +845,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-07",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:638wLmZOsOI",
@@ -845,7 +868,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-07",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:aCOSYOTjrgs",
@@ -868,7 +891,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-07",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7705208992548621582",
@@ -890,7 +913,7 @@
     },
     "manual": true,
     "firstSeen": "2026-11-06",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:ZXCi_7Deknw",
@@ -913,7 +936,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-05",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:mo4VaE_4UXQ",
@@ -936,7 +959,7 @@
       "shares": null
     },
     "firstSeen": "2026-11-05",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7704839208862616846",
@@ -958,7 +981,7 @@
     },
     "manual": true,
     "firstSeen": "2026-11-05",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7704554208850234638",
@@ -980,7 +1003,7 @@
     },
     "manual": true,
     "firstSeen": "2026-11-05",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7704539712685346061",
@@ -1002,7 +1025,7 @@
     },
     "manual": true,
     "firstSeen": "2026-11-05",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7701935392295013645",
@@ -1047,7 +1070,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-27",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7700646585763515662",
@@ -1069,7 +1092,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-27",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7699884561689283853",
@@ -1091,7 +1114,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-27",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:AlaLZjk5Abk",
@@ -1137,7 +1160,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-22",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:qe4jJw6nCK0",
@@ -1154,13 +1177,13 @@
     "thumb": "https://i.ytimg.com/vi/qe4jJw6nCK0/maxresdefault.jpg",
     "vertical": true,
     "stats": {
-      "views": 2123,
+      "views": 2193,
       "likes": 17,
       "comments": 2,
       "shares": null
     },
     "firstSeen": "2026-10-22",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7699013734039047437",
@@ -1182,7 +1205,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-22",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:CTKSpgw-hxs",
@@ -1205,7 +1228,7 @@
       "shares": null
     },
     "firstSeen": "2026-10-21",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7698999814637325581",
@@ -1227,7 +1250,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-22",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:M0NIIDiKyco",
@@ -1244,13 +1267,13 @@
     "thumb": "https://i.ytimg.com/vi/M0NIIDiKyco/maxresdefault.jpg",
     "vertical": true,
     "stats": {
-      "views": 270,
+      "views": 275,
       "likes": 0,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-10-20",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7698489481195752717",
@@ -1272,7 +1295,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-19",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:w76QPkNFZus",
@@ -1289,13 +1312,13 @@
     "thumb": "https://i.ytimg.com/vi/w76QPkNFZus/maxresdefault.jpg",
     "vertical": true,
     "stats": {
-      "views": 1181,
+      "views": 1182,
       "likes": 16,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-10-19",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:t5Zj1C1ZDFM",
@@ -1312,13 +1335,13 @@
     "thumb": "https://i.ytimg.com/vi/t5Zj1C1ZDFM/maxresdefault.jpg",
     "vertical": true,
     "stats": {
-      "views": 299,
+      "views": 300,
       "likes": 1,
       "comments": 0,
       "shares": null
     },
     "firstSeen": "2026-10-19",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7698238645991492877",
@@ -1340,7 +1363,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-19",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:NCDqbQe-pCo",
@@ -1363,7 +1386,7 @@
       "shares": null
     },
     "firstSeen": "2026-10-19",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7697516004783557901",
@@ -1408,7 +1431,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-19",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7697325090538638606",
@@ -1430,7 +1453,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-16",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7697304051314068749",
@@ -1475,7 +1498,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-16",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7696884332044029197",
@@ -1520,7 +1543,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-16",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7696390374167809293",
@@ -1542,7 +1565,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-16",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:d4fp5yZeoQU",
@@ -1565,7 +1588,7 @@
       "shares": null
     },
     "firstSeen": "2026-10-16",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "tiktok:7696209291421699342",
@@ -1587,7 +1610,7 @@
     },
     "manual": true,
     "firstSeen": "2026-10-16",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:ZXM5s9ubKeU",
@@ -1604,13 +1627,13 @@
     "thumb": "https://i.ytimg.com/vi/ZXM5s9ubKeU/maxresdefault.jpg",
     "vertical": false,
     "stats": {
-      "views": 153,
+      "views": 154,
       "likes": 0,
       "comments": 1,
       "shares": null
     },
     "firstSeen": "2026-10-16",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   },
   {
     "key": "youtube:Enjp4mjuOOM",
@@ -1627,12 +1650,12 @@
     "thumb": "https://i.ytimg.com/vi/Enjp4mjuOOM/maxresdefault.jpg",
     "vertical": false,
     "stats": {
-      "views": 110,
+      "views": 114,
       "likes": 1,
       "comments": 4,
       "shares": null
     },
     "firstSeen": "2026-10-16",
-    "lastSeen": "2026-12-03"
+    "lastSeen": "2026-12-04"
   }
 ]
