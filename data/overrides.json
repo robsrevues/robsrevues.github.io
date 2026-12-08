@@ -90,6 +90,12 @@
     },
     "youtube:49hdXoBtkCw": {
       "review": "plug-in-white-noise-machine-unboxing-calm-me-part-1"
+    },
+    "tiktok:7714620534046149901": {
+      "review": "posting-soon-holidays"
+    },
+    "tiktok:7709013189677042958": {
+      "review": "still-cant-post-tiktok-shop"
     }
   },
   "reviews": {
@@ -139,6 +145,12 @@
       "noindex": true
     },
     "unbox-incoming-teaser": {
+      "noindex": true
+    },
+    "posting-soon-holidays": {
+      "noindex": true
+    },
+    "still-cant-post-tiktok-shop": {
       "noindex": true
     }
   },
