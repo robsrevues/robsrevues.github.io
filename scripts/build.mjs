@@ -17,6 +17,8 @@ const history = await readJSON(p(DATA, 'history.json'), {});
 const channels = await readJSON(p(DATA, 'channels.json'), {});
 const meta = await readJSON(p(DATA, 'meta.json'), {});
 const overrides = await readJSON(p('data/overrides.json'), { posts: {}, reviews: {} });
+// Written reviews (first-hand notes from Rob) keyed by review slug. Shown under the video on /reviews/<slug>/.
+const writeups = await readJSON(p('data/writeups.json'), {});
 const css = await readFile(p('src/site.css'), 'utf8');
 const js = await readFile(p('src/app.js'), 'utf8');
 
@@ -416,14 +418,32 @@ const homeTitle = `${cfg.name} · Honest product reviews on ${enabledPlatforms.m
 const absThumb = (r) => { const t = r.thumbFallback || r.thumb; return t ? (t.startsWith('http') ? t : SITE + t) : SITE + '/og.png'; };
 function statsTable(r) {
   const cell = (n) => (n == null ? '—' : full(n));
-  const rows = r.platforms.map((x) => `<tr><td><span class="rr-chip rr-chip--bare rr-chip--${x.platform}">${pname(x.platform)}</span></td><td>${cell(x.views)}</td><td>${cell(x.likes)}</td><td>${cell(x.comments)}</td><td class="up">${x.week ? '+' + compact(x.week) : '—'}</td></tr>`).join('');
+  const rows = r.platforms.map((x) => `<tr><td><span class="rr-chip rr-chip--bare rr-chip--${x.platform}">${pname(x.platform)}${x.kind === 'short' ? ' Short' : x.kind === 'full' ? ' (full)' : ''}</span></td><td>${cell(x.views)}</td><td>${cell(x.likes)}</td><td>${cell(x.comments)}</td><td class="up">${x.week ? '+' + compact(x.week) : '—'}</td></tr>`).join('');
   const foot = r.platforms.length > 1 ? `<tfoot><tr><td>Total</td><td>${cell(r.views)}</td><td>${cell(r.likes)}</td><td>${cell(r.comments)}</td><td class="up">${r.week ? '+' + compact(r.week) : '—'}</td></tr></tfoot>` : '';
   return `<div class="table-wrap"><table class="rr-table"><thead><tr><th scope="col">Platform</th><th scope="col">Views</th><th scope="col">Likes</th><th scope="col">Comments</th><th scope="col">7 days</th></tr></thead><tbody>${rows}</tbody>${foot}</table></div>`;
 }
+function writeupHtml(r, w) {
+  const li = (a) => a.map((x) => `<li>${esc(x)}</li>`).join('');
+  const links = (w.extraLinks || []).map((l) => `<a href="${esc(l.url)}" rel="sponsored nofollow noopener" target="_blank">${esc(l.label)}</a>`).join(' · ');
+  return `<section class="writeup" aria-labelledby="w-short">
+  <h2 id="w-short">The short version</h2>
+  <p class="writeup__verdict">${esc(w.verdict)}</p>
+  <dl class="writeup__facts"><div><dt>How long I've had it</dt><dd>${esc(w.owned)}</dd></div><div><dt>Last updated</dt><dd><time datetime="${esc(w.updated)}">${fullDate(w.updated + 'T12:00:00')}</time></dd></div></dl>
+  <h2>How we use it</h2>
+  <p>${esc(w.usage)}</p>
+  ${w.likes?.length ? `<h2>What I like</h2><ul>${li(w.likes)}</ul>` : ''}
+  ${w.knowBefore?.length ? `<h2>Good to know before you buy</h2><ul>${li(w.knowBefore)}</ul>` : ''}
+  ${w.forWho ? `<h2>Who it's for</h2><p>${esc(w.forWho)}</p>` : ''}
+  ${r.productUrl ? `<p class="writeup__cta"><a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See it on Amazon${icon.out}</a>${links ? `<span class="writeup__more">Also mentioned: ${links}</span>` : ''}</p><p class="rr-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>` : ''}
+  <aside class="writeup__author"><img src="/rob.jpg" alt="" width="56" height="56" loading="lazy"><p><strong>Rob Armstrong</strong> reviews stuff we actually use at home, on camera, as a dad and an endless hobbyist. Everything on this page comes from using it ourselves. <a href="/#about">More about me</a></p></aside>
+</section>`;
+}
 function reviewPage(r) {
-  const first = r.platforms[0];
+  const w = writeups[r.slug];
+  // Pages with a written review lead with the full-length video (the watch page Google indexes); others keep the Short first.
+  const first = (w && r.platforms.find((x) => x.kind === 'full')) || r.platforms[0];
   const desc = sheetData.find((s) => s.slug === r.slug).description;
-  const metaDesc = (desc.replace(/\s+/g, ' ').slice(0, 150) || `${cfg.name} reviews ${r.title}.`).trim();
+  const metaDesc = w?.metaDescription || (desc.replace(/\s+/g, ' ').slice(0, 150) || `${cfg.name} reviews ${r.title}.`).trim();
   const thumb = r.thumb ? `<img src="${esc(r.thumb)}" alt=""${r.thumbFallback ? ` data-fallback="${esc(r.thumbFallback)}"` : ''}>` : `<span class="rr-thumb__art" style="background:${r.tint}">${esc(r.art)}</span>`;
   const body = `${header(false)}
 <main class="page"><div class="wrap">
@@ -431,17 +451,19 @@ function reviewPage(r) {
   <div class="page__grid">
     <div class="page__media">
       <div class="player${first.vertical ? '' : ' player--wide'}" data-embed="${esc(cfg.embedPlayers ? first.embedUrl || '' : '')}" data-href="${esc(first.url)}">${thumb}<button class="player__play" type="button" aria-label="Play video">${icon.play}</button></div>
+      ${w && !first.vertical ? writeupHtml(r, w) : ''}
     </div>
     <article class="page__body">
       <span class="rr-label">Review · <time datetime="${r.published}">${fullDate(r.published)}</time></span>
-      <h1>${esc(r.title)}</h1>
+      <h1>${esc(w?.seoTitle || r.title)}</h1>
       ${statsTable(r)}
       ${r.productUrl ? `<div style="display:flex;flex-direction:column;gap:8px;max-width:360px"><a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See on Amazon${icon.out}</a><p class="rr-disclosure" style="margin:0">Affiliate link. I may earn a commission.</p></div>` : ''}
-      ${desc ? `<p class="sheet__desc" style="max-height:none">${esc(desc)}</p>` : ''}
+      ${desc && !w ? `<p class="sheet__desc" style="max-height:none">${esc(desc)}</p>` : ''}
       <div class="row">${r.platforms.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind === 'full' ? 'Watch full review' : `Watch on ${pname(x.platform)}${x.kind === 'short' ? ' Short' : ''}`}</a>`).join('')}</div>
       ${cfg.contactEmail && r.tab === 'reviews' ? `<p class="video-pitch"><strong>Brands &amp; businesses:</strong> want a video like this for your product? <a href="${esc(videoMail(r.title))}">Work with me</a></p>` : ''}
     </article>
   </div>
+  ${w && first.vertical ? writeupHtml(r, w) : ''}
 </div></main>
 ${footer()}
 <script>${js}</script>`;
@@ -465,7 +487,7 @@ ${footer()}
       { '@type': 'ListItem', position: 2, name: r.title, item: `${SITE}/reviews/${r.slug}/` },
     ] },
   ];
-  return doc({ title: `${r.title} · ${cfg.name}`, description: metaDesc, path: `/reviews/${r.slug}/`, ld, body, ogImage: absThumb(r), ogType: 'video.other', extraHead: r.noindex ? '<meta name="robots" content="noindex, follow">' : '' });
+  return doc({ title: `${w?.seoTitle || r.title} · ${cfg.name}`, description: metaDesc, path: `/reviews/${r.slug}/`, ld, body, ogImage: absThumb(r), ogType: 'video.other', extraHead: r.noindex ? '<meta name="robots" content="noindex, follow">' : '' });
 }
 
 // ---------- legal pages ----------
