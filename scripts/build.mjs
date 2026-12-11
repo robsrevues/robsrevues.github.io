@@ -19,6 +19,10 @@ const meta = await readJSON(p(DATA, 'meta.json'), {});
 const overrides = await readJSON(p('data/overrides.json'), { posts: {}, reviews: {} });
 // Written reviews (first-hand notes from Rob) keyed by review slug. Shown under the video on /reviews/<slug>/.
 const writeups = await readJSON(p('data/writeups.json'), {});
+// Amazon-style departments for /reviews/ and its category pages.
+const catData = await readJSON(p('data/categories.json'), { categories: [], assign: {} });
+const CATS = catData.categories.length ? catData.categories : [{ id: 'more', name: 'More reviews', intro: '' }];
+const catOf = (slug) => CATS.find((c) => c.id === catData.assign[slug]) || CATS.find((c) => c.id === 'more') || CATS[CATS.length - 1];
 const css = await readFile(p('src/site.css'), 'utf8');
 const js = await readFile(p('src/app.js'), 'utf8');
 
@@ -62,9 +66,24 @@ function productLink(text = '') {
   // amzn.to and link.amazon are Amazon's affiliate short links; a.co and amazon.com are full or share links.
   const m = text.match(/https?:\/\/(?:amzn\.to|link\.amazon|a\.co|(?:www\.)?amazon\.com)\/[^\s)<>"']+/i);
   if (!m) return null;
-  let url = m[0].replace(/[.,]+$/, '');
-  if (cfg.amazonTag && /amazon\.com/i.test(url) && !/[?&]tag=/.test(url)) url += (url.includes('?') ? '&' : '?') + 'tag=' + encodeURIComponent(cfg.amazonTag);
-  return url;
+  return affiliate(m[0].replace(/[.,]+$/, ''));
+}
+// Every Amazon link must carry our Associates tag or we don't get paid (see scripts/check-affiliate.mjs).
+// Direct amazon.com links get the tag set (a wrong tag is replaced). Short links use the redirect check:
+// a short link that points to a missing or wrong tag becomes amazon.com/dp/ASIN?tag=<ours>.
+const affLinks = (await readJSON(p('data/affiliate-links.json'), { links: {} })).links || {};
+const affProblems = new Map();
+function affiliate(url) {
+  if (!url || !cfg.amazonTag) return url;
+  if (/^https?:\/\/(www\.)?amazon\.(com|ca)\//i.test(url)) {
+    try { const u = new URL(url); if (u.searchParams.get('tag') !== cfg.amazonTag) { u.searchParams.set('tag', cfg.amazonTag); return u.href; } } catch { /* leave as is */ }
+    return url;
+  }
+  const rec = affLinks[url];
+  if (!rec || !rec.final) { affProblems.set(url, 'not verified yet'); return url; }
+  if (rec.tag === cfg.amazonTag) return url;
+  if (rec.asin) { affProblems.set(url, `tag "${rec.tag || 'none'}" replaced`); return `https://www.amazon.com/dp/${rec.asin}?tag=${encodeURIComponent(cfg.amazonTag)}`; }
+  affProblems.set(url, `tag "${rec.tag || 'none'}", ASIN unknown: fix this link`); return url;
 }
 
 function weekGain(key, post, idx) {
@@ -155,7 +174,7 @@ const reviews = groups.map((g) => {
   // Overrides can also be keyed by the review's slug (its page address).
   const ov = { ...(overrides.reviews?.[slug] || {}), ...ovById };
   const description = g.posts.map((x) => x.description || '').sort((a, b) => b.length - a.length)[0] || '';
-  const productUrl = ov.productUrl || g.posts.map((x) => productLink(x.description)).find(Boolean) || null;
+  const productUrl = affiliate(ov.productUrl) || g.posts.map((x) => productLink(x.description)).find(Boolean) || null;
   const published = g.posts.map((x) => x.publishedAt).sort()[0];
   const platforms = g.posts.map((x) => ({
     platform: x.platform, kind: hasPair && x.platform === 'youtube' ? (isLongYt(x) ? 'full' : 'short') : null, url: x.url, embedUrl: x.embedUrl, vertical: x.vertical !== false,
@@ -241,7 +260,7 @@ function header(home) {
   return `<header class="site-header"><div class="wrap">
   <a class="brand" href="/" aria-label="${esc(cfg.name)} home"><img class="brand__photo" src="/rob.jpg" alt="" width="48" height="48"><span class="rr-wordmark">Rob's <span class="rr-mark">Revues</span></span></a>
   <nav aria-label="Site">
-    <a class="rr-btn rr-btn--ghost rr-btn--sm nav-reviews" href="${h}#reviews">Reviews</a>
+    <a class="rr-btn rr-btn--ghost rr-btn--sm nav-reviews" href="/reviews/">Reviews</a>
     <a class="rr-btn rr-btn--ghost rr-btn--sm nav-about" href="${h}#about">About</a>
     ${cfg.contactEmail ? `<a class="rr-btn rr-btn--ghost rr-btn--sm work-btn" href="${h}#work-with-me">Work with me</a>` : ''}
     <button class="rr-btn rr-btn--ghost rr-btn--sm theme-btn" type="button" aria-label="Switch to light mode" title="Switch theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button>
@@ -414,6 +433,67 @@ const homeLd = [
 ];
 const homeTitle = `${cfg.name} · Honest product reviews on ${enabledPlatforms.map(pname).join(' and ')}`;
 
+
+// ---------- breadcrumbs ----------
+// items: [{ name, url }]; the last one is the current page.
+function crumbs(items) {
+  return `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items.map((c, i) => i === items.length - 1
+    ? `<li aria-current="page">${esc(c.name)}</li>`
+    : `<li><a href="${esc(c.url)}">${esc(c.name)}</a></li>`).join('')}</ol></nav>`;
+}
+const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: SITE + c.url })) });
+
+// ---------- reviews hub + category pages ----------
+const indexable = () => reviews.filter((r) => !r.noindex && r.tab === 'reviews');
+const byCat = () => {
+  const m = new Map(CATS.map((c) => [c.id, []]));
+  for (const r of indexable()) m.get(catOf(r.slug).id).push(r);
+  for (const list of m.values()) list.sort((a, b) => b.views - a.views);
+  return CATS.map((c) => ({ ...c, list: m.get(c.id) })).filter((c) => c.list.length);
+};
+function deptChips(current) {
+  const groups = byCat();
+  const all = indexable().length;
+  return `<nav class="dept" aria-label="Departments"><ul>
+    <li><a class="dept__chip"${current ? '' : ' aria-current="page"'} href="/reviews/">All <span>${all}</span></a></li>
+    ${groups.map((c) => `<li><a class="dept__chip" href="/reviews/${c.id}/"${current === c.id ? ' aria-current="page"' : ''}>${esc(c.name)} <span>${c.list.length}</span></a></li>`).join('')}
+  </ul></nav>`;
+}
+function hubPage() {
+  const groups = byCat();
+  const path = [{ name: 'Home', url: '/' }, { name: 'Reviews', url: '/reviews/' }];
+  const body = `${header(false)}
+<main class="page hub"><div class="wrap">
+  ${crumbs(path)}
+  <h1>Product reviews</h1>
+  <p class="hub__lede">Everything here is something we bought, use at home, and filmed. Pick a department or scroll through all of them.</p>
+  ${deptChips(null)}
+  ${groups.map((c) => `<section class="hub__sec" aria-labelledby="sec-${c.id}">
+    <div class="hub__head"><h2 id="sec-${c.id}"><a href="/reviews/${c.id}/">${esc(c.name)}</a></h2><a class="hub__all" href="/reviews/${c.id}/">See all ${c.list.length}</a></div>
+    <div class="reviews"><div class="grid">${c.list.slice(0, 5).map((r, i) => card(r, i + 10)).join('')}</div></div>
+  </section>`).join('\n')}
+</div></main>
+${footer()}
+<script>${js}</script>`;
+  const ld = [orgLd, crumbLd(path), { '@type': 'CollectionPage', name: `${cfg.name}: product reviews`, url: SITE + '/reviews/', hasPart: groups.map((c) => ({ '@type': 'CollectionPage', name: `${c.name} reviews`, url: `${SITE}/reviews/${c.id}/` })) }];
+  return doc({ title: `Product reviews by department · ${cfg.name}`, description: `Honest, first-hand product reviews from Rob's Revues, grouped by department: ${groups.map((c) => c.name).join(', ')}.`.slice(0, 160), path: '/reviews/', ld, body });
+}
+function catPage(c) {
+  const path = [{ name: 'Home', url: '/' }, { name: 'Reviews', url: '/reviews/' }, { name: c.name, url: `/reviews/${c.id}/` }];
+  const body = `${header(false)}
+<main class="page hub"><div class="wrap">
+  ${crumbs(path)}
+  <h1>${esc(c.name)} reviews</h1>
+  ${c.intro ? `<p class="hub__lede">${esc(c.intro)}</p>` : ''}
+  ${deptChips(c.id)}
+  <div class="reviews"><div class="grid">${c.list.map((r, i) => card(r, i)).join('')}</div></div>
+</div></main>
+${footer()}
+<script>${js}</script>`;
+  const ld = [orgLd, crumbLd(path), { '@type': 'ItemList', name: `${c.name} reviews`, itemListElement: c.list.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/reviews/${r.slug}/`, name: r.title })) }];
+  return doc({ title: `${c.name} reviews · ${cfg.name}`, description: (c.intro ? `${c.intro} ` : '') + `${c.list.length} first-hand reviews from Rob's Revues.`, path: `/reviews/${c.id}/`, ld, body });
+}
+
 // ---------- review pages ----------
 const absThumb = (r) => { const t = r.thumbFallback || r.thumb; return t ? (t.startsWith('http') ? t : SITE + t) : SITE + '/og.png'; };
 function statsTable(r) {
@@ -424,7 +504,7 @@ function statsTable(r) {
 }
 function writeupHtml(r, w) {
   const li = (a) => a.map((x) => `<li>${esc(x)}</li>`).join('');
-  const links = (w.extraLinks || []).map((l) => `<a href="${esc(l.url)}" rel="sponsored nofollow noopener" target="_blank">${esc(l.label)}</a>`).join(' · ');
+  const links = (w.extraLinks || []).map((l) => `<a href="${esc(affiliate(l.url))}" rel="sponsored nofollow noopener" target="_blank">${esc(l.label)}</a>`).join(' · ');
   return `<section class="writeup" aria-labelledby="w-short">
   <h2 id="w-short">The short version</h2>
   <p class="writeup__verdict">${esc(w.verdict)}</p>
@@ -442,12 +522,14 @@ function reviewPage(r) {
   const w = writeups[r.slug];
   // Pages with a written review lead with the full-length video (the watch page Google indexes); others keep the Short first.
   const first = (w && r.platforms.find((x) => x.kind === 'full')) || r.platforms[0];
+  const cat = catOf(r.slug);
+  const pagePath = [{ name: 'Home', url: '/' }, { name: 'Reviews', url: '/reviews/' }, ...(cat.id !== 'more' ? [{ name: cat.name, url: `/reviews/${cat.id}/` }] : []), { name: w?.seoTitle || r.title, url: `/reviews/${r.slug}/` }];
   const desc = sheetData.find((s) => s.slug === r.slug).description;
   const metaDesc = w?.metaDescription || (desc.replace(/\s+/g, ' ').slice(0, 150) || `${cfg.name} reviews ${r.title}.`).trim();
   const thumb = r.thumb ? `<img src="${esc(r.thumb)}" alt=""${r.thumbFallback ? ` data-fallback="${esc(r.thumbFallback)}"` : ''}>` : `<span class="rr-thumb__art" style="background:${r.tint}">${esc(r.art)}</span>`;
   const body = `${header(false)}
 <main class="page"><div class="wrap">
-  <a class="page__crumb" href="/#reviews">${icon.back}All reviews</a>
+  ${r.noindex ? `<a class="page__crumb" href="/#reviews">${icon.back}All reviews</a>` : crumbs(pagePath)}
   <div class="page__grid">
     <div class="page__media">
       <div class="player${first.vertical ? '' : ' player--wide'}" data-embed="${esc(cfg.embedPlayers ? first.embedUrl || '' : '')}" data-href="${esc(first.url)}">${thumb}<button class="player__play" type="button" aria-label="Play video">${icon.play}</button></div>
@@ -482,10 +564,7 @@ ${footer()}
         ...(x.comments != null ? [{ '@type': 'InteractionCounter', interactionType: { '@type': 'CommentAction' }, userInteractionCount: x.comments }] : []),
       ],
     })),
-    { '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: cfg.name, item: SITE + '/' },
-      { '@type': 'ListItem', position: 2, name: r.title, item: `${SITE}/reviews/${r.slug}/` },
-    ] },
+    crumbLd(pagePath),
   ];
   return doc({ title: `${w?.seoTitle || r.title} · ${cfg.name}`, description: metaDesc, path: `/reviews/${r.slug}/`, ld, body, ogImage: absThumb(r), ogType: 'video.other', extraHead: r.noindex ? '<meta name="robots" content="noindex, follow">' : '' });
 }
@@ -536,6 +615,8 @@ function sitemap() {
       const video = v.embedUrl ? `<video:video><video:thumbnail_loc>${x(absThumb(r))}</video:thumbnail_loc><video:title>${x(r.title)}</video:title><video:description>${x((r.description.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim() || r.title).slice(0, 2000))}</video:description><video:player_loc>${x(v.embedUrl.split('?')[0])}</video:player_loc>${v.durationSec ? `<video:duration>${Math.round(v.durationSec)}</video:duration>` : ''}<video:view_count>${r.views}</video:view_count><video:publication_date>${x(r.published)}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>` : '';
       return `<url><loc>${SITE}/reviews/${r.slug}/</loc><lastmod>${DAY}</lastmod>${video}</url>`;
     }),
+    `<url><loc>${SITE}/reviews/</loc><lastmod>${DAY}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`,
+    ...byCat().map((c) => `<url><loc>${SITE}/reviews/${c.id}/</loc><lastmod>${DAY}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`),
     `<url><loc>${SITE}/privacy/</loc></url>`,
     `<url><loc>${SITE}/terms/</loc></url>`,
   ];
@@ -550,6 +631,11 @@ await mkdir(OUT, { recursive: true });
 await cp(p('public'), OUT, { recursive: true });
 await put('index.html', doc({ title: homeTitle, description: cfg.description, path: '/', ld: homeLd, body: homeBody({ embeds: cfg.embedPlayers }) }));
 for (const r of reviews) await put(`reviews/${r.slug}/index.html`, reviewPage(r));
+await put('reviews/index.html', hubPage());
+for (const c of byCat()) {
+  if (reviews.some((r) => r.slug === c.id)) throw new Error(`Category id "${c.id}" collides with a review slug`);
+  await put(`reviews/${c.id}/index.html`, catPage(c));
+}
 
 // Old review addresses Google already knows -> their current page (overrides.json "redirects": { "old-slug": "new-slug" }).
 // GitHub Pages can't send real 301s; an instant meta refresh plus a canonical is what Google treats as a permanent redirect.
@@ -573,6 +659,10 @@ await put('sitemap.xml', sitemap());
 await put('robots.txt', `User-agent: *\nAllow: /\nDisallow: /tiktok-callback/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 await put('CNAME', new URL(SITE).hostname + '\n');
 
+// Affiliate report: reviews with no Amazon link earn nothing; flagged links need a look.
+const noLink = reviews.filter((r) => !r.noindex && r.tab === 'reviews' && !r.productUrl).map((r) => r.slug);
+if (noLink.length) console.warn(`Affiliate: ${noLink.length} review page(s) have no Amazon link: ${noLink.join(', ')}`);
+for (const [u, why] of affProblems) console.warn(`Affiliate: ${u} (${why})`);
 console.log(`Built ${reviews.length} reviews from ${posts.length} posts into dist/${SAMPLE ? ' (SAMPLE DATA)' : ''}`);
 
 if (PREVIEW) {

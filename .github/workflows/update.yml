@@ -34,6 +34,9 @@ jobs:
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
         run: node scripts/fetch.mjs
 
+      - name: Check affiliate tags
+        run: node scripts/check-affiliate.mjs || echo "Affiliate check failed to run"
+
       - name: Save stats history
         run: |
           git config user.name "robsrevues-bot"

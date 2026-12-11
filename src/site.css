@@ -291,3 +291,30 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .writeup__author img{ width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
 .writeup__author p{ font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
 .writeup__author strong, .writeup__author a{ color: var(--ink); }
+
+/* ---------- breadcrumbs ---------- */
+.crumbs ol{ display:flex; flex-wrap:wrap; align-items:center; gap: 4px 0; margin: 0 0 20px; padding: 0; list-style: none; font: 500 14px/20px var(--font-sans); color: var(--ink-muted); }
+.crumbs li{ display:flex; align-items:center; min-width:0; }
+.crumbs li + li::before{ content: "/"; margin: 0 8px; color: var(--line-strong); }
+.crumbs a{ color: var(--ink-muted); text-decoration: none; padding: 6px 0; }
+.crumbs a:hover{ color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.crumbs [aria-current]{ color: var(--ink); overflow:hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46ch; }
+
+/* ---------- reviews hub + department pages ---------- */
+.hub h1{ margin: 0; font: 800 clamp(32px,4vw,48px)/1.05 var(--font-display); letter-spacing: -.015em; color: var(--ink); }
+.hub__lede{ margin: 12px 0 0; max-width: 60ch; font: 400 17px/1.55 var(--font-sans); color: var(--ink-muted); }
+.dept ul{ display:flex; gap: 8px; margin: 24px 0 8px; padding: 0 0 4px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.dept ul::-webkit-scrollbar{ display:none; }
+.dept__chip{ display:inline-flex; align-items:center; gap:6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; font: 600 14px/1 var(--font-sans); color: var(--ink); text-decoration: none; white-space: nowrap; background: var(--surface); }
+.dept__chip span{ font-weight: 500; color: var(--ink-muted); }
+.dept__chip:hover{ border-color: var(--ink); }
+.dept__chip[aria-current]{ background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.dept__chip[aria-current] span{ color: var(--paper); opacity: .75; }
+.hub__sec{ margin-top: 40px; }
+.hub__head{ display:flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.hub__head h2{ margin: 0; font: 800 24px/1.2 var(--font-display); }
+.hub__head h2 a{ color: var(--ink); text-decoration: none; }
+.hub__head h2 a:hover{ text-decoration: underline; text-underline-offset: 4px; }
+.hub__all{ font: 600 14px/20px var(--font-sans); color: var(--ink); white-space: nowrap; }
+.hub .reviews{ margin-top: 16px; }
+@media (max-width: 600px){ .crumbs [aria-current]{ display:none; } }

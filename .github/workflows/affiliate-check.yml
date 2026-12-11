@@ -1,0 +1,22 @@
+name: Affiliate tag check (preview branches)
+on:
+  push:
+    branches: [seo-review-pages]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-affiliate.mjs
+      - name: Save results
+        run: |
+          git config user.name "robsrevues-bot"
+          git config user.email "robsrevues-bot@users.noreply.github.com"
+          git add data/affiliate-links.json
+          git diff --cached --quiet || (git commit -m "Affiliate link check results" && git push)
