@@ -72,6 +72,13 @@ function productLink(text = '') {
 // Direct amazon.com links get the tag set (a wrong tag is replaced). Short links use the redirect check:
 // a short link that points to a missing or wrong tag becomes amazon.com/dp/ASIN?tag=<ours>.
 const affLinks = (await readJSON(p('data/affiliate-links.json'), { links: {} })).links || {};
+// Non-Amazon stores pay only through their tracked link formats. A plain store URL gets flagged in the build log.
+const RETAILER_TRACKED = { walmart: /^https?:\/\/(goto\.walmart\.com\/c\/|walmrt\.us\/|.*[?&](wmlspartner|affiliates_ad_id|irgwc)=)/i, target: /^https?:\/\/(goto\.target\.com\/c\/|.*[?&](afid|clkid)=)/i, 'home depot': /^https?:\/\/(homedepot\.sjv\.io\/|.*[?&]irgwc=)/i, 'best buy': /^https?:\/\/(bestbuy\.7tiv\.net\/|.*[?&]irgwc=)/i };
+function retailerLink(x) {
+  const rule = RETAILER_TRACKED[String(x.name).toLowerCase()];
+  if (rule && !rule.test(x.url)) affProblems.set(x.url, `${x.name} link is not an affiliate link (make it from the ${x.name} affiliate dashboard)`);
+  return x.url;
+}
 const affProblems = new Map();
 function affiliate(url) {
   if (!url || !cfg.amazonTag) return url;
@@ -192,6 +199,8 @@ const reviews = groups.map((g) => {
   const wide = !!yt && !ov.thumb && !tt?.thumb && !yt.thumbVertical;
   return {
     slug, title, description, productUrl, product: ov.product || null, published,
+    // Other stores (overrides.json reviews[slug].retailers: [{ "name": "Walmart", "url": "<affiliate link>" }]).
+    retailers: (ov.retailers || []).filter((x) => x && x.name && x.url).map((x) => ({ name: x.name, url: retailerLink(x) })),
     isNew: (NOW - new Date(published)) / 3600000 <= 48,
     durationSec: g.posts.find((x) => x.durationSec)?.durationSec || null,
     fullDurationSec: full?.durationSec || null,
@@ -334,7 +343,8 @@ function card(r, i) {
   <h3 class="rr-card__title"><a href="/reviews/${r.slug}/" data-open="${r.slug}">${esc(r.title)}</a></h3>
   <div class="rr-card__meta">${r.platforms.filter((x, i, a) => a.findIndex((y) => y.platform === x.platform) === i).map((x) => `<span class="rr-chip rr-chip--bare rr-chip--${x.platform}" title="${pname(x.platform)}">${pshort(x.platform)}</span>`).join('')}<time datetime="${r.published}">${fmtDate(r.published)}</time></div>
   <div class="rr-card__stats">${r.likes != null ? `<span>${icon.heart}${statNum(r.likes)}<span class="sr-only"> likes</span></span>` : ''}${r.comments != null ? `<span>${icon.comment}${statNum(r.comments)}<span class="sr-only"> comments</span></span>` : ''}${r.week ? `<span class="rr-delta">+${compact(r.week)} wk</span>` : ''}</div>${r.productUrl ? `
-  <div class="rr-card__cta"><a class="rr-card__buy" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">${icon.cart}See on Amazon<span class="sr-only">: ${esc(r.title)} (affiliate link, opens Amazon)</span></a></div>` : ''}
+  <div class="rr-card__cta"><a class="rr-card__buy" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">${icon.cart}See on Amazon<span class="sr-only">: ${esc(r.title)} (affiliate link, opens Amazon)</span></a></div>` : r.retailers?.length ? `
+  <div class="rr-card__cta"><a class="rr-card__buy" href="${esc(r.retailers[0].url)}" rel="sponsored nofollow noopener" target="_blank">${icon.cart}See at ${esc(r.retailers[0].name)}<span class="sr-only">: ${esc(r.title)} (affiliate link)</span></a></div>` : ''}
 </article>`;
 }
 
@@ -546,7 +556,7 @@ function reviewPage(r) {
       <span class="rr-label">Review · <time datetime="${r.published}">${fullDate(r.published)}</time></span>
       <h1>${esc(w?.seoTitle || r.title)}</h1>
       ${statsTable(r)}
-      ${r.productUrl ? `<div style="display:flex;flex-direction:column;gap:8px;max-width:360px"><a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See on Amazon${icon.out}</a><p class="rr-disclosure" style="margin:0">Affiliate link. I may earn a commission.</p></div>` : ''}
+      ${r.productUrl || r.retailers.length ? `<div style="display:flex;flex-direction:column;gap:8px;max-width:360px">${r.productUrl ? `<a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See on Amazon${icon.out}</a>` : ''}${r.retailers.map((x, i) => `<a class="rr-btn ${!r.productUrl && i === 0 ? 'rr-btn--primary' : 'rr-btn--secondary'}" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}<p class="rr-disclosure" style="margin:0">Affiliate link${r.retailers.length + (r.productUrl ? 1 : 0) > 1 ? 's' : ''}. I may earn a commission.</p></div>` : ''}
       ${desc && !w ? `<p class="sheet__desc" style="max-height:none">${esc(desc)}</p>` : ''}
       <div class="row">${r.platforms.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind === 'full' ? 'Watch full review' : `Watch on ${pname(x.platform)}${x.kind === 'short' ? ' Short' : ''}`}</a>`).join('')}</div>
       ${cfg.contactEmail && r.tab === 'reviews' ? `<p class="video-pitch"><strong>Brands &amp; businesses:</strong> want a video like this for your product? <a href="${esc(videoMail(r.title))}">Work with me</a></p>` : ''}
@@ -667,7 +677,7 @@ await put('robots.txt', `User-agent: *\nAllow: /\nDisallow: /tiktok-callback/\n\
 await put('CNAME', new URL(SITE).hostname + '\n');
 
 // Affiliate report: reviews with no Amazon link earn nothing; flagged links need a look.
-const noLink = reviews.filter((r) => !r.noindex && r.tab === 'reviews' && !r.productUrl).map((r) => r.slug);
+const noLink = reviews.filter((r) => !r.noindex && r.tab === 'reviews' && !r.productUrl && !r.retailers.length).map((r) => r.slug);
 if (noLink.length) console.warn(`Affiliate: ${noLink.length} review page(s) have no Amazon link: ${noLink.join(', ')}`);
 for (const [u, why] of affProblems) console.warn(`Affiliate: ${u} (${why})`);
 console.log(`Built ${reviews.length} reviews from ${posts.length} posts into dist/${SAMPLE ? ' (SAMPLE DATA)' : ''}`);
