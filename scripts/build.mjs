@@ -3,6 +3,7 @@
 // also writes a single-file preview to dist-preview/index.html.
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { join } from 'node:path';
+import { existsSync } from 'node:fs';
 import { readJSON, p, today, daysBetween, slugify, compact, clock, isoDuration, esc } from './lib.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -541,6 +542,25 @@ ${footer()}
   return doc({ title: `${c.name} reviews · ${cfg.name}`, description: (c.intro ? `${c.intro} ` : '') + `${c.list.length} first-hand reviews from Rob's Revues.`, path: `/reviews/${c.id}/`, ld, body });
 }
 
+// ---------- product button (review pages only) ----------
+// Uses Rob's own product shot from public/products/<slug>.jpg (pulled from his footage), never Amazon's images.
+const productImg = (r) => (existsSync(p('public/products', `${r.slug}.jpg`)) ? `/products/${r.slug}.jpg` : null);
+function buyBox(r) {
+  const img = productImg(r);
+  if (!img || !(r.productUrl || r.retailers.length)) return '';
+  const main = r.productUrl ? { name: 'Amazon', url: r.productUrl } : r.retailers[0];
+  const more = r.productUrl ? r.retailers : r.retailers.slice(1);
+  const name = r.product || r.title;
+  return `<div class="buybox-wrap">
+  <a class="buybox" href="${esc(main.url)}" rel="sponsored nofollow noopener" target="_blank">
+    <img src="${img}" alt="${esc(name)}, from my video" width="112" height="112" loading="lazy" decoding="async">
+    <span class="buybox__body"><span class="buybox__name">${esc(name)}</span><span class="buybox__cta">See on ${esc(main.name)}${icon.out}</span></span>
+  </a>
+  ${more.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}
+  <p class="rr-disclosure">Affiliate link${more.length ? 's' : ''}. I may earn a commission. Photo from my own video.</p>
+</div>`;
+}
+
 // ---------- review pages ----------
 const absThumb = (r) => { const t = r.thumbFallback || r.thumb; return t ? (t.startsWith('http') ? t : SITE + t) : SITE + '/og.png'; };
 function statsTable(r) {
@@ -586,7 +606,8 @@ function reviewPage(r) {
       <span class="rr-label">Review · <time datetime="${r.published}">${fullDate(r.published)}</time></span>
       <h1>${esc(w?.seoTitle || r.title)}</h1>
       ${statsTable(r)}
-      ${r.productUrl || r.retailers.length ? `<div style="display:flex;flex-direction:column;gap:8px;max-width:360px">${r.productUrl ? `<a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See on Amazon${icon.out}</a>` : ''}${r.retailers.map((x, i) => `<a class="rr-btn ${!r.productUrl && i === 0 ? 'rr-btn--primary' : 'rr-btn--secondary'}" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}<p class="rr-disclosure" style="margin:0">Affiliate link${r.retailers.length + (r.productUrl ? 1 : 0) > 1 ? 's' : ''}. I may earn a commission.</p></div>` : ''}
+      ${buyBox(r)}
+      ${(r.productUrl || r.retailers.length) && !productImg(r) ? `<div style="display:flex;flex-direction:column;gap:8px;max-width:360px">${r.productUrl ? `<a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See on Amazon${icon.out}</a>` : ''}${r.retailers.map((x, i) => `<a class="rr-btn ${!r.productUrl && i === 0 ? 'rr-btn--primary' : 'rr-btn--secondary'}" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}<p class="rr-disclosure" style="margin:0">Affiliate link${r.retailers.length + (r.productUrl ? 1 : 0) > 1 ? 's' : ''}. I may earn a commission.</p></div>` : ''}
       ${desc && !w ? `<div class="page__desc">${descHtml(desc)}</div>` : ''}
       <div class="row">${r.platforms.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind === 'full' ? 'Watch full review' : `Watch on ${pname(x.platform)}${x.kind === 'short' ? ' Short' : ''}`}</a>`).join('')}</div>
       ${cfg.contactEmail && r.tab === 'reviews' ? `<p class="video-pitch"><strong>Brands &amp; businesses:</strong> want a video like this for your product? <a href="${esc(videoMail(r.title))}">Work with me</a></p>` : ''}
