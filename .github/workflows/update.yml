@@ -34,6 +34,9 @@ jobs:
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
         run: node scripts/fetch.mjs
 
+      - name: Copy storefront video thumbnails
+        run: node scripts/fetch-storefront-thumbs.mjs || echo "Storefront thumbnails failed"
+
       - name: Check affiliate tags
         run: node scripts/check-affiliate.mjs || echo "Affiliate check failed to run"
 

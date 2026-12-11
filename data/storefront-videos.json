@@ -1,0 +1,344 @@
+{
+  "_help": "Amazon storefront videos that have no YouTube/TikTok version, snapshot from Viral Vue. Shown as their own row on /reviews/ and the home page. Each links to the product page with tag robsrevues-20. Thumbnails are copied into public/thumbs/amazon/ by scripts/fetch-storefront-thumbs.mjs.",
+  "updated": "2026-12-11",
+  "videos": [
+    {
+      "id": "0010b78e55174a36b2d580056972c908",
+      "title": "Coslus Water Flosser Impression. Easier Than BULKY Ones?",
+      "asin": "B0BG52SJ5N",
+      "asins": [
+        "B0BG52SJ5N"
+      ],
+      "duration": 137,
+      "uploaded": "2026-12-10",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81WggMebLCL.jpg"
+    },
+    {
+      "id": "054e0e4b354c414697430e92e7b3b2b5",
+      "title": "Delta Nicoli Faucet Testimonial, a Kitchen SHOWSTOPPER?",
+      "asin": "B0DJWSZXJK",
+      "asins": [
+        "B0DJWSZXJK"
+      ],
+      "duration": 117,
+      "uploaded": "2026-12-10",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81kXg4C1+rL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "0614d2df85294c4792efa3bdce36db0e",
+      "title": "Bar Keepers Friend Testimonial - When Elbow Grease FAILS?",
+      "asin": "B07QY2VGLW",
+      "asins": [
+        "B07QY2VGLW",
+        "B07JGH35XZ"
+      ],
+      "duration": 89,
+      "uploaded": "2026-12-10",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/8122L776irL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "0bdfa956a0244441a697b2f52a2af771",
+      "title": "Reuzel Pomade After 6 Months, Still WORTH It? Testimonial",
+      "asin": "B0CV7ZQB6D",
+      "asins": [
+        "B0CV7ZQB6D",
+        "B0HLBQPBGM"
+      ],
+      "duration": 132,
+      "uploaded": "2026-12-10",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/919ecuKqIAL._CR0,0,1080,609_SR684,386_.jpg"
+    },
+    {
+      "id": "0433a5fc66e34597ad2c6586b7b6975b",
+      "title": "GL.iNet Flint 3e Wi-Fi 7 Router Unboxing, What's in the BOX?",
+      "asin": "B0FX9C5QVJ",
+      "asins": [
+        "B0FX9C5QVJ"
+      ],
+      "duration": 453,
+      "uploaded": "2026-12-09",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71I1uLXnk3L._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "08d3be49b9a3432a8eddf812fd45c0a5",
+      "title": "Easy Toilet Cleaning with Clorox - everyone should have this",
+      "asin": "B074F242VQ",
+      "asins": [
+        "B074F242VQ",
+        "B00W5D1MDE"
+      ],
+      "duration": 52,
+      "uploaded": "2026-12-09",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81O-RwbbJ7L.jpg"
+    },
+    {
+      "id": "0e742dfa55024aa792d082d444360fdb",
+      "title": "Headphones Into a KEYBOARD? VCE Adapter and Aux Testimonial",
+      "asin": "B01EJ5UV3C",
+      "asins": [
+        "B01EJ5UV3C",
+        "B0BF9JHGXK"
+      ],
+      "duration": 153,
+      "uploaded": "2026-12-09",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81LHh3mlEGL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "061218a6fbb54449821471713b6e8b9d",
+      "title": "DeWalt DCS380 Reciprocating Saw Overview - Studs AND Limbs?",
+      "asin": "B007NVSTCK",
+      "asins": [
+        "B007NVSTCK"
+      ],
+      "duration": 182,
+      "uploaded": "2026-12-07",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71ppp9p48OL.jpg"
+    },
+    {
+      "id": "0b263f2948254c099a12935a45963a68",
+      "title": "Ice Tasting WEIRD? Affresh and Everydrop Overview for the fix",
+      "asin": "B00V86MCCY",
+      "asins": [
+        "B00V86MCCY",
+        "B07C24HVXM"
+      ],
+      "duration": 295,
+      "uploaded": "2026-12-07",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71cgn8N7XPL._CR3,0,1914,1080_SR342,193__BG0,0,0__QL65_.jpg"
+    },
+    {
+      "id": "00dc649ed8fb4af087cb614c5e85ea3f",
+      "title": "DeWalt Drill Driver Overview - Still Going After 20 YEARS?",
+      "asin": "B0C3TGRLLM",
+      "asins": [
+        "B0C3TGRLLM"
+      ],
+      "duration": 207,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51QZvXgj5ZL._CR1,0,638,360_SR342,193__BG0,0,0__QL65_.jpg"
+    },
+    {
+      "id": "0221c9097f7944edb9ab5052df47dc59",
+      "title": "Louisville 6 Ft Ladder Overview - Is 6 Feet ENOUGH?",
+      "asin": "B000KL2YB2",
+      "asins": [
+        "B000KL2YB2"
+      ],
+      "duration": 116,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81LUt5DeuAL.jpg"
+    },
+    {
+      "id": "02f9b42d9eb9450081d4402c3ee561cd",
+      "title": "Filtrete Allergen 20x30x1 Install - No More FUMBLING?",
+      "asin": "B004Q6FK5Y",
+      "asins": [
+        "B004Q6FK5Y"
+      ],
+      "duration": 151,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81CZe+MyOoL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "0461827c0d80492083dc0b4ac67840e6",
+      "title": "Cosco Hand Truck Testimonial - Still Hauling After 10 YEARS?",
+      "asin": "B07R1DDCTP",
+      "asins": [
+        "B07R1DDCTP"
+      ],
+      "duration": 94,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71sz-76SpgL.jpg"
+    },
+    {
+      "id": "04ed4c110730496fa8fb9699314b14de",
+      "title": "DeWalt Backpack Sprayer Overview - Fill It ALL the Way?",
+      "asin": "B09TB7275W",
+      "asins": [
+        "B09TB7275W"
+      ],
+      "duration": 128,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81R9pj0eQ1L._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "057bbfb6ce7240ef8df7fd994317e1f5",
+      "title": "Cosco Step Stool Impressions - Beat Up But STILL Sturdy?",
+      "asin": "B09N5KWF63",
+      "asins": [
+        "B09N5KWF63"
+      ],
+      "duration": 56,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71tGQu80gDL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "05efc6d7d7b546cf98db04eb17a01a27",
+      "title": "Stihl MS170 Chainsaw Impressions - The Every Man SAW?",
+      "asin": "B00F0DGRZO",
+      "asins": [
+        "B00F0DGRZO"
+      ],
+      "duration": 154,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/812gLOkoNoL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "0650d9da05e442a4bcc1bcd21e3e0305",
+      "title": "Green Gobbler Drain Clog Remover/Cleaner. Hair Clogs GONE?",
+      "asin": "B0FK13Q9YH",
+      "asins": [
+        "B0FK13Q9YH",
+        "B0FH38BGQQ"
+      ],
+      "duration": 99,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71SuhzrKOkL.jpg"
+    },
+    {
+      "id": "0729c121d88444e2bbf8d503bfd22b54",
+      "title": "Filtrete 2500 Air Filter Testimony - Less SNEEZING at Home?",
+      "asin": "B0DZJX364M",
+      "asins": [
+        "B0DZJX364M"
+      ],
+      "duration": 97,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71MCcD7PdJL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "08a28ec3d6dd4b6a91684142ea7383f6",
+      "title": "Titan Folding Ramp Overview - Sturdy Enough at 200 POUNDS?",
+      "asin": "B01N9P6TSB",
+      "asins": [
+        "B01N9P6TSB"
+      ],
+      "duration": 138,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71uF-xUDjNL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "09d75f1cb2324a41bebcddb594bd880a",
+      "title": "DeWalt Impact Driver Overview - Why is it not just a DRILL?",
+      "asin": "B0183RLW8A",
+      "asins": [
+        "B0183RLW8A",
+        "B0BQCWH5KF"
+      ],
+      "duration": 156,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81M2EEMJgzL.jpg"
+    },
+    {
+      "id": "0af4e45aa9ed4c1fa67968b104c3e148",
+      "title": "A2Z Typhoon Level 3 Adapter. Superchargers on a FORD?",
+      "asin": "B0DDCX4V6F",
+      "asins": [
+        "B0DDCX4V6F"
+      ],
+      "duration": 164,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71a9Dl5TYaL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "0c51e30f5d7e482d9f1275bfcd70a575",
+      "title": "Bosch 6081C Cabin Air Filter Install. Fix the MUSTY smell!",
+      "asin": "B07M8J9LND",
+      "asins": [
+        "B07M8J9LND"
+      ],
+      "duration": 210,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71+vjqJ6SkL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "0db87182b71c43e7b157805513a6d9f8",
+      "title": "DeWalt Hedge Trimmer Overview - It Cuts Like BUTTER!",
+      "asin": "B0DVHTSWX6",
+      "asins": [
+        "B0DVHTSWX6"
+      ],
+      "duration": 108,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81LgAGDWyNL.jpg"
+    },
+    {
+      "id": "0e480fd23ff4451d95209713edb0e2ca",
+      "title": "A2Z Stellar Adapter (NACS to J1772) Testimonial. I LOVE this",
+      "asin": "B0BQ89MBTR",
+      "asins": [
+        "B0BQ89MBTR"
+      ],
+      "duration": 125,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71OcrPilXtL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "0f05ef21b0b34855991be45686eabad1",
+      "title": "Lars Nysom Bread Box Impressions - Homemade Bread FRESH?",
+      "asin": "B0G7NMMTJ1",
+      "asins": [
+        "B0G7NMMTJ1"
+      ],
+      "duration": 35,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71BShPeVlpL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "0f281643d36a4706894175d09c170c80",
+      "title": "Dekava Paper Towel Holder Overview - Why Buy It TWICE?",
+      "asin": "B0BQ2L6F6Q",
+      "asins": [
+        "B0BQ2L6F6Q"
+      ],
+      "duration": 82,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71BTdSNeRIL.jpg"
+    },
+    {
+      "id": "0fc5aa996d094180b4bd3775c4d9ac02",
+      "title": "Lasko Fan Testimonial - Still a BEAST After 10 Years?",
+      "asin": "B078TZ1WGT",
+      "asins": [
+        "B078TZ1WGT"
+      ],
+      "duration": 105,
+      "uploaded": "2026-12-06",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81a1bsj5W4L.jpg"
+    },
+    {
+      "id": "0f2cb7927814462d999314168a093489",
+      "title": "GE MWF Water Filter Swap and Rant. Do You NEED It?",
+      "asin": "B07YWL7S73",
+      "asins": [
+        "B07YWL7S73",
+        "B000AST3AK"
+      ],
+      "duration": 141,
+      "uploaded": "2026-12-04",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71IHyTM+4pL._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "0197b7ed420945f2bbb9cc2268feb589",
+      "title": "Holiday Lights 2-Pin Extension Overview. FINALLY Reaches?",
+      "asin": "B0D3QRLK1T",
+      "asins": [
+        "B0D3QRLK1T"
+      ],
+      "duration": 79,
+      "uploaded": "2026-12-02",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71K4dbBTU2L._CR3,0,1914,1080_SR684,386_.jpg"
+    },
+    {
+      "id": "00a3e73e027f45f69b0fe972527e2948",
+      "title": "Zephyr | Beverage Cooler Review: Still COLD After 3 Years?",
+      "asin": "B08SJ1VY62",
+      "asins": [
+        "B08SJ1VY62"
+      ],
+      "duration": 67,
+      "uploaded": "2026-12-01",
+      "thumbSrc": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71q9U-FwdPL._CR3,0,1914,1080_SR684,386_.jpg"
+    }
+  ]
+}

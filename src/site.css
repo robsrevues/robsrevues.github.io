@@ -343,3 +343,21 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .buybox__cta svg{ width: 14px; height: 14px; }
 .buybox-wrap .rr-disclosure{ margin: 0; }
 @media (prefers-reduced-motion: reduce){ .buybox{ transition: none; } }
+
+/* ---------- storefront-only videos row ---------- */
+.sf{ padding: 40px 0 8px; }
+.sf .hub__head h2{ margin: 0; font: 800 24px/1.2 var(--font-display); color: var(--ink); }
+.sf__lede{ margin: 4px 0 16px; font: 400 15px/1.5 var(--font-sans); color: var(--ink-muted); }
+.sf__row{ display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
+.sf-card{ display: flex; flex-direction: column; gap: 8px; scroll-snap-align: start; min-width: 0; }
+.sf-card__thumb{ position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--line); }
+.sf-card__thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.sf-card__title{ margin: 0; font: 600 14px/19px var(--font-sans); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sf-card__title a{ color: var(--ink); text-decoration: none; }
+.sf-card__title a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+.sf-card .rr-card__buy{ align-self: flex-start; margin-top: auto; }
+.sf, .sf .wrap{ min-width: 0; max-width: 100%; }
+.sf .wrap{ max-width: 1280px; }
+.sf__row{ width: 100%; max-width: 100%; }
+.sf-card .rr-thumb__dur{ background: #141517; }
+.sf__row, .sf-card{ position: relative; }

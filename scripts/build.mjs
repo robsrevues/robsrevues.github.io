@@ -23,6 +23,8 @@ const writeups = await readJSON(p('data/writeups.json'), {});
 // Amazon-style departments for /reviews/ and its category pages.
 const catData = await readJSON(p('data/categories.json'), { categories: [], assign: {} });
 const CATS = catData.categories.length ? catData.categories : [{ id: 'more', name: 'More reviews', intro: '' }];
+// Amazon storefront videos with no YouTube/TikTok version (snapshot in data/storefront-videos.json).
+const storefront = (await readJSON(p('data/storefront-videos.json'), { videos: [] })).videos || [];
 const catOf = (slug) => CATS.find((c) => c.id === catData.assign[slug]) || CATS.find((c) => c.id === 'more') || CATS[CATS.length - 1];
 const css = await readFile(p('src/site.css'), 'utf8');
 const js = await readFile(p('src/app.js'), 'utf8');
@@ -442,6 +444,7 @@ ${pitchPlayer()}
 ${grid}
   </div>
 </section>
+${storefrontRow('sf-home')}
 
 ${cfg.contactEmail && cfg.brands ? `<section class="about brands" id="work-with-me" aria-labelledby="brands-title"><div class="wrap">
   <div class="about__head"><span class="rr-label">${esc(cfg.brands.label)}</span><h2 id="brands-title">${esc(cfg.brands.title)}</h2></div>
@@ -515,7 +518,9 @@ function hubPage() {
     <div class="hub__head"><h2 id="sec-${c.id}"><a href="/reviews/${c.id}/">${esc(c.name)}</a></h2><a class="hub__all" href="/reviews/${c.id}/">See all ${c.list.length}</a></div>
     <div class="reviews"><div class="grid">${c.list.map((r, i) => card(r, i + 10)).join('')}</div></div>
   </section>`).join('\n')}
-</div></main>
+</div>
+${storefrontRow('sf-hub')}
+</main>
 ${footer()}
 <script>${js}</script>
 <script>(function(){var q=document.getElementById('hub-q'),none=document.getElementById('hub-none'),main=document.querySelector('.hub');if(!q)return;
@@ -559,6 +564,26 @@ function buyBox(r) {
   ${more.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}
   <p class="rr-disclosure">Affiliate link${more.length ? 's' : ''}. I may earn a commission. Photo from my own video.</p>
 </div>`;
+}
+
+// ---------- storefront row ----------
+function storefrontRow(id) {
+  if (!storefront.length) return '';
+  const shop = 'https://www.amazon.com/shop/robsrevues';
+  const cardsHtml = storefront.map((v) => {
+    const url = affiliate(`https://www.amazon.com/dp/${v.asin}`);
+    const local = existsSync(p('public/thumbs/amazon', `${v.id}.jpg`)) ? `/thumbs/amazon/${v.id}.jpg` : null;
+    return `<article class="sf-card">
+    <a class="sf-card__thumb" href="${esc(url)}" rel="sponsored nofollow noopener" target="_blank" tabindex="-1" aria-hidden="true">${local ? `<img src="${local}" alt="" width="320" height="180" loading="lazy" decoding="async">` : ''}<span class="rr-thumb__dur">${clock(v.duration)}</span></a>
+    <h3 class="sf-card__title"><a href="${esc(url)}" rel="sponsored nofollow noopener" target="_blank">${esc(v.title)}<span class="sr-only"> (opens Amazon, affiliate link)</span></a></h3>
+    <a class="rr-card__buy" href="${esc(url)}" rel="sponsored nofollow noopener" target="_blank" tabindex="-1">${icon.cart}See on Amazon</a>
+  </article>`;
+  }).join('');
+  return `<section class="sf" aria-labelledby="${id}"><div class="wrap">
+  <div class="hub__head"><h2 id="${id}">Only on my Amazon storefront</h2><a class="hub__all" href="${shop}" rel="noopener" target="_blank">Visit my storefront</a></div>
+  <p class="sf__lede">${storefront.length} more videos I've posted on Amazon that aren't on YouTube yet.</p>
+  <div class="sf__row">${cardsHtml}</div>
+</div></section>`;
 }
 
 // ---------- review pages ----------
