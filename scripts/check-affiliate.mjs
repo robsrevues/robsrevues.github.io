@@ -25,14 +25,15 @@ for (const x of [...posts, ...(manual.posts || [])]) for (const m of String(x.de
 for (const w of Object.values(writeups)) for (const l of w.extraLinks || []) add(l.url);
 for (const r of Object.values(overrides.reviews || {})) add(r.productUrl);
 
-const prev = await readJSON(OUT, { links: {} });
+const prev = process.env.RECHECK_ALL ? { links: {} } : await readJSON(OUT, { links: {} });
 const now = Date.now();
 const asinOf = (u) => (u.match(/\/(?:dp|gp\/product|d)\/([A-Z0-9]{10})/i) || [])[1] || null;
 const tagOf = (u) => { try { return new URL(u).searchParams.get('tag'); } catch { return null; } };
 
 async function resolve(url) {
   let u = url;
-  for (let hop = 0; hop < 6 && SHORT.test(u); hop++) {
+  // link.amazon hops through amzlinks.in; keep following until we reach an amazon.com/.ca address.
+  for (let hop = 0; hop < 8 && !AMAZON.test(u); hop++) {
     const res = await fetch(u, { method: 'GET', redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0 (robsrevues link check)' } });
     const loc = res.headers.get('location');
     if (!loc) throw new Error(`HTTP ${res.status}, no redirect`);
@@ -48,7 +49,8 @@ for (const url of links) {
   try {
     const final = SHORT.test(url) ? await resolve(url) : url;
     const tag = AMAZON.test(final) ? tagOf(final) : null;
-    out.links[url] = { final, asin: asinOf(final), tag, ok: tag === TAG, checked: new Date().toISOString() };
+    const storefront = /amazon\.com\/shop\//i.test(final); // our storefront, not a product link
+    out.links[url] = { final, asin: asinOf(final), tag, ok: storefront || tag === TAG, checked: new Date().toISOString() };
   } catch (e) {
     out.links[url] = { ...(old || {}), error: String(e.message || e), checked: new Date().toISOString() };
   }
