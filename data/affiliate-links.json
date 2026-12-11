@@ -1,7 +1,21 @@
 {
   "tag": "robsrevues-20",
-  "checkedAt": "2026-12-11T08:06:58.970Z",
+  "checkedAt": "2026-12-11T23:39:11.028Z",
   "links": {
+    "https://link.amazon/B06ec56DH": {
+      "final": "https://www.amazon.com/dp/B0FKTH4V7V?th=1&linkCode=sl2&tag=robsrevues-20&linkId=067356f26ac2016de6b3828e599a6251&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-56c2e73befa91517&btn_type=ss&btn_ref=srctok-56c2e73befa91517",
+      "asin": "B0FKTH4V7V",
+      "tag": "robsrevues-20",
+      "ok": true,
+      "checked": "2026-12-11T23:39:11.744Z"
+    },
+    "https://www.amazon.com/shop/robsrevues": {
+      "final": "https://www.amazon.com/shop/robsrevues",
+      "asin": null,
+      "tag": null,
+      "ok": true,
+      "checked": "2026-12-11T06:15:53.918Z"
+    },
     "https://link.amazon/B09VNDgUf": {
       "final": "https://www.amazon.com/dp/B01N8YE3VI?th=1&linkCode=sl2&tag=robsrevues-20&linkId=7a5f25cd779446051722b294eb5681ae&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-5ce0f89881305cc1&btn_type=ss&btn_ref=srctok-5ce0f89881305cc1",
       "asin": "B01N8YE3VI",
@@ -20,13 +34,6 @@
       "final": "https://www.amazon.com/dp/B0GH9R927H?th=1&linkCode=sl2&tag=robsrevues-20&linkId=884462ee7f13a37388bc09a4566be305&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-17c7d9a6183c85e0&btn_type=ss&btn_ref=srctok-17c7d9a6183c85e0",
       "asin": "B0GH9R927H",
       "tag": "robsrevues-20",
-      "ok": true,
-      "checked": "2026-12-11T06:15:53.918Z"
-    },
-    "https://www.amazon.com/shop/robsrevues": {
-      "final": "https://www.amazon.com/shop/robsrevues",
-      "asin": null,
-      "tag": null,
       "ok": true,
       "checked": "2026-12-11T06:15:53.918Z"
     },
