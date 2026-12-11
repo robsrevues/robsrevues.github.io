@@ -324,3 +324,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hub:not(.is-searching) .hub__sec .grid > .rr-card:nth-child(n+6){ display: none; }
 .hub .rr-card[hidden], .hub__sec[hidden]{ display: none; }
 .hub__none{ margin: 24px 0 0; font: 400 16px/1.5 var(--font-sans); color: var(--ink-muted); }
+
+/* ---------- review page description (from YouTube) ---------- */
+.page__desc{ display: grid; gap: 12px; max-width: 68ch; }
+.page__desc p{ margin: 0; font: 400 16px/1.6 var(--font-sans); color: var(--ink); }
+.page__desc .desc__h{ margin: 10px 0 -4px; font: 800 18px/1.3 var(--font-display); color: var(--ink); }
+.page__desc .desc__list{ margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font: 400 16px/1.5 var(--font-sans); color: var(--ink); }

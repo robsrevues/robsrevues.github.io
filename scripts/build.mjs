@@ -48,18 +48,48 @@ const tintFor = (s) => TINTS[[...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) 
 
 // Description text for the site: drop links, hashtags, "#ad" and Amazon disclosure lines (the site shows its own
 // disclosure next to the Amazon button), and lead-ins like "Get it here:" that would be left hanging without the link.
+// YouTube descriptions -> page text. Links, chapters, hashtags, disclosure and channel sign-offs belong to YouTube;
+// the page has its own buttons and disclosure. A line that only labels a link ("🛒 Shop it: <url>") goes with its link.
+const DESC_DROP = [
+  /^\d{1,2}:\d{2}(:\d{2})?\s/, /^chapters:?$/i,                                   // chapter timestamps
+  /^rob'?s revues:/i,                                            // channel sign-off
+  /^full review \+ shop link/i, /storefront is linked/i, /tap the related video/i, // Shorts template lines
+  /^(get it here|link|amazon(\s*🔗)?|shop( it)?|buy( it)?( here)?|part \d+( \([^)]*\))?)\s*[:🔗]*\s*$/i,
+];
 function cleanDesc(text = '') {
   return text
-    .replace(/https?:\/\/\S+/g, '')
-    .replace(/#[\p{L}\p{N}_]+/gu, '')
-    .replace(/As an Amazon Associate I earn from qualifying purchases\.?/gi, '')
-    .replace(/\(paid link\)\.?/gi, '')
     .split('\n')
-    .map((l) => l.replace(/\s+/g, ' ').trim())
-    .filter((l) => !l || !/^(get it here|link|amazon(\s*🔗)?|shop|buy( it)?( here)?|part \d+( \([^)]*\))?)\s*[:🔗]*\s*$/i.test(l) && !/^[\p{P}\p{S}\s]+$/u.test(l))
+    .filter((l, i, all) => {
+      if (!/https?:\/\//.test(l)) {
+        // a short "Shop it:" label whose link sits on the next line
+        const next = all.slice(i + 1).find((x) => x.trim());
+        const label = l.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim();
+        return !(label && label.length < 30 && /:\s*$/.test(label) && next && /^\s*\S*https?:\/\/\S+\s*$/.test(next));
+      }
+      const rest = l.replace(/https?:\/\/\S+/g, '').replace(/As an Amazon Associate I earn from qualifying purchases\.?/gi, '').replace(/[\p{Extended_Pictographic}️‍]/gu, '').trim();
+      return !(rest === '' || /:\s*$/.test(rest) || rest.length < 30); // label-only line: drop it with its link
+    })
+    .map((l) => l.replace(/https?:\/\/\S+/g, '').replace(/#[\p{L}\p{N}_]+/gu, '')
+      .replace(/As an Amazon Associate I earn from qualifying purchases\.?/gi, '').replace(/\(paid link\)\.?/gi, '')
+      .replace(/\s+/g, ' ').trim())
+    .filter((l) => !l || (!DESC_DROP.some((re) => re.test(l)) && !/^[\p{P}\p{S}\s]+$/u.test(l)))
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+}
+// Cleaned description -> HTML: known section names become headings, the short lines under them a list.
+const DESC_HEAD = /^(what i cover|what you'll see|what i like|what i'd change|what i would change|good for( \/ skip it if)?|skip it if|who it's for|key details|the verdict|pros|cons)\b[^.]{0,40}$/i;
+function descHtml(text = '') {
+  const blocks = text.split(/\n{2,}/).map((b) => b.split('\n').filter(Boolean)).filter((b) => b.length);
+  let out = '', underHead = false;
+  for (const b of blocks) {
+    if (b.length === 1 && DESC_HEAD.test(b[0].replace(/:$/, ''))) { out += `<h2 class="desc__h">${esc(b[0].replace(/:$/, ''))}</h2>`; underHead = true; continue; }
+    const listy = b.length > 1 && b.every((l) => l.length < 140);
+    if (listy || (underHead && b.length === 1 && b[0].length < 140 && blocks.length > 1 && false)) out += `<ul class="desc__list">${b.map((l) => `<li>${esc(l.replace(/^[•\-*]\s*/, ''))}</li>`).join('')}</ul>`;
+    else out += b.map((l) => `<p>${esc(l)}</p>`).join('');
+    underHead = false;
+  }
+  return out;
 }
 
 function productLink(text = '') {
@@ -557,7 +587,7 @@ function reviewPage(r) {
       <h1>${esc(w?.seoTitle || r.title)}</h1>
       ${statsTable(r)}
       ${r.productUrl || r.retailers.length ? `<div style="display:flex;flex-direction:column;gap:8px;max-width:360px">${r.productUrl ? `<a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See on Amazon${icon.out}</a>` : ''}${r.retailers.map((x, i) => `<a class="rr-btn ${!r.productUrl && i === 0 ? 'rr-btn--primary' : 'rr-btn--secondary'}" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}<p class="rr-disclosure" style="margin:0">Affiliate link${r.retailers.length + (r.productUrl ? 1 : 0) > 1 ? 's' : ''}. I may earn a commission.</p></div>` : ''}
-      ${desc && !w ? `<p class="sheet__desc" style="max-height:none">${esc(desc)}</p>` : ''}
+      ${desc && !w ? `<div class="page__desc">${descHtml(desc)}</div>` : ''}
       <div class="row">${r.platforms.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind === 'full' ? 'Watch full review' : `Watch on ${pname(x.platform)}${x.kind === 'short' ? ' Short' : ''}`}</a>`).join('')}</div>
       ${cfg.contactEmail && r.tab === 'reviews' ? `<p class="video-pitch"><strong>Brands &amp; businesses:</strong> want a video like this for your product? <a href="${esc(videoMail(r.title))}">Work with me</a></p>` : ''}
     </article>
