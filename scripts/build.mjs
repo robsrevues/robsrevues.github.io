@@ -467,14 +467,21 @@ function hubPage() {
   ${crumbs(path)}
   <h1>Product reviews</h1>
   <p class="hub__lede">Everything here is something we bought, use at home, and filmed. Pick a department or scroll through all of them.</p>
+  <label class="rr-field search hub__search" for="hub-q">${icon.search}<span class="sr-only">Search reviews</span><input id="hub-q" type="search" placeholder="Search reviews (product, brand, what it does)" autocomplete="off"></label>
   ${deptChips(null)}
+  <p class="hub__none" id="hub-none" hidden>No reviews match that yet. Try a brand or a simpler word.</p>
   ${groups.map((c) => `<section class="hub__sec" aria-labelledby="sec-${c.id}">
     <div class="hub__head"><h2 id="sec-${c.id}"><a href="/reviews/${c.id}/">${esc(c.name)}</a></h2><a class="hub__all" href="/reviews/${c.id}/">See all ${c.list.length}</a></div>
-    <div class="reviews"><div class="grid">${c.list.slice(0, 5).map((r, i) => card(r, i + 10)).join('')}</div></div>
+    <div class="reviews"><div class="grid">${c.list.map((r, i) => card(r, i + 10)).join('')}</div></div>
   </section>`).join('\n')}
 </div></main>
 ${footer()}
-<script>${js}</script>`;
+<script>${js}</script>
+<script>(function(){var q=document.getElementById('hub-q'),none=document.getElementById('hub-none'),main=document.querySelector('.hub');if(!q)return;
+function run(){var t=q.value.trim().toLowerCase(),words=t.split(/\s+/).filter(Boolean),any=false;main.classList.toggle('is-searching',!!words.length);
+document.querySelectorAll('.hub__sec').forEach(function(sec){var hit=0;sec.querySelectorAll('.rr-card').forEach(function(c){var ok=words.every(function(w){return (c.dataset.q||'').indexOf(w)>-1});c.hidden=words.length?!ok:false;if(ok)hit++;});sec.hidden=words.length?!hit:false;if(hit)any=true;});
+none.hidden=!words.length||any;}
+q.addEventListener('input',run);var p=new URLSearchParams(location.search).get('q');if(p){q.value=p;run();}})();</script>`;
   const ld = [orgLd, crumbLd(path), { '@type': 'CollectionPage', name: `${cfg.name}: product reviews`, url: SITE + '/reviews/', hasPart: groups.map((c) => ({ '@type': 'CollectionPage', name: `${c.name} reviews`, url: `${SITE}/reviews/${c.id}/` })) }];
   return doc({ title: `Product reviews by department · ${cfg.name}`, description: `Honest, first-hand product reviews from Rob's Revues, grouped by department: ${groups.map((c) => c.name).join(', ')}.`.slice(0, 160), path: '/reviews/', ld, body });
 }

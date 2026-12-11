@@ -318,3 +318,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hub__all{ font: 600 14px/20px var(--font-sans); color: var(--ink); white-space: nowrap; }
 .hub .reviews{ margin-top: 16px; }
 @media (max-width: 600px){ .crumbs [aria-current]{ display:none; } }
+/* hub search: sections show their top 5 until you search, then every match */
+.hub__search{ margin-top: 24px; max-width: 560px; }
+.hub__search input{ font-size: 16px; }
+.hub:not(.is-searching) .hub__sec .grid > .rr-card:nth-child(n+6){ display: none; }
+.hub .rr-card[hidden], .hub__sec[hidden]{ display: none; }
+.hub__none{ margin: 24px 0 0; font: 400 16px/1.5 var(--font-sans); color: var(--ink-muted); }
