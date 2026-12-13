@@ -442,6 +442,7 @@ ${pitchPlayer()}
   </div></div>
   <div class="wrap">
 ${grid}
+    <div class="dept-home"><h2 class="dept-home__title">Browse reviews by department</h2>${deptChips(undefined, 'Browse reviews by department')}</div>
   </div>
 </section>
 ${storefrontRow('sf-home')}
@@ -495,12 +496,13 @@ const byCat = () => {
   for (const list of m.values()) list.sort((a, b) => b.views - a.views);
   return CATS.map((c) => ({ ...c, list: m.get(c.id) })).filter((c) => c.list.length);
 };
-function deptChips(current) {
+function deptChips(current, label = 'Departments') {
   const groups = byCat();
   const all = indexable().length;
-  return `<nav class="dept" aria-label="Departments"><ul>
-    <li><a class="dept__chip"${current ? '' : ' aria-current="page"'} href="/reviews/">All <span>${all}</span></a></li>
-    ${groups.map((c) => `<li><a class="dept__chip" href="/reviews/${c.id}/"${current === c.id ? ' aria-current="page"' : ''}>${esc(c.name)} <span>${c.list.length}</span></a></li>`).join('')}
+  const item = (href, name, n, on) => `<li><a class="dept__link" href="${href}"${on ? ' aria-current="page"' : ''}>${name}<small>${n}</small></a></li>`;
+  return `<nav class="dept" aria-label="${label}"><ul>
+    ${item('/reviews/', 'All', all, current === null)}
+    ${groups.map((c) => item(`/reviews/${c.id}/`, esc(c.name), c.list.length, current === c.id)).join('')}
   </ul></nav>`;
 }
 function hubPage() {
