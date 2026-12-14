@@ -1,13 +1,20 @@
 {
   "tag": "robsrevues-20",
-  "checkedAt": "2026-12-13T23:52:02.428Z",
+  "checkedAt": "2026-12-14T14:19:21.187Z",
   "links": {
-    "https://www.amazon.com/dp/B01KYVH2B4?tag=robsrevues-20": {
-      "final": "https://www.amazon.com/dp/B01KYVH2B4?tag=robsrevues-20",
-      "asin": "B01KYVH2B4",
+    "https://link.amazon/B0b0LzM1A": {
+      "final": "https://www.amazon.com/dp/B0FKTH4V7V?lv=shuf&aa_adgroupid=78d3aXesr9YNeSeL7CwHi19Qk9_aBXU5yW0zk0TH0WLYxW4uFWVSdsq0Zw9R77WBPhZTiT3Axnk9oRGvWO_av2x1Xvm5YBTcskFLT_a69mO5VXQn6ml6KELx5qXQNwZ&gad_campaignid=24469555388&maas=maas_adg_api_580947669616381792_static_12_201&gbraid=0AAAABFKMO3Q0uohvZYQDXU8hGGeZ5pt6p&aa_campaignid=PB68c7077b44ab437136a64ed8c49f7a9f_e392bb768170&aa_creativeid=7b51NnmO_aTwd89_bGyvWR9VbzKM0A_adukWnCQHvYDAcCN78Y_c&channelId=404&plpRedirect=mhFallback&th=1&linkCode=sl2&tag=robsrevues-20&linkId=dcf696e259ba6239e44a418d76bf22ce&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-10e4a2a2749ad699&btn_type=ss&btn_ref=srctok-10e4a2a2749ad699",
+      "asin": "B0FKTH4V7V",
       "tag": "robsrevues-20",
       "ok": true,
-      "checked": "2026-12-13T06:28:40.736Z"
+      "checked": "2026-12-14T14:19:21.565Z"
+    },
+    "https://link.amazon/B0c9phIkH": {
+      "final": "https://www.amazon.com/dp/B0007ZF4OA?coliid=I1EMJ4B4OAEF7B&colid=3FWTOC3DVYBNA&th=1&linkCode=sl2&tag=robsrevues-20&linkId=0bd8b5c0a9d1e3640d2b12b986d7ac71&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-0d36dc4bb5ed97b7&btn_type=ss&btn_ref=srctok-0d36dc4bb5ed97b7",
+      "asin": "B0007ZF4OA",
+      "tag": "robsrevues-20",
+      "ok": true,
+      "checked": "2026-12-14T14:19:21.822Z"
     },
     "https://www.amazon.com/shop/robsrevues": {
       "final": "https://www.amazon.com/shop/robsrevues",
@@ -15,6 +22,13 @@
       "tag": null,
       "ok": true,
       "checked": "2026-12-11T06:15:53.918Z"
+    },
+    "https://www.amazon.com/dp/B01KYVH2B4?tag=robsrevues-20": {
+      "final": "https://www.amazon.com/dp/B01KYVH2B4?tag=robsrevues-20",
+      "asin": "B01KYVH2B4",
+      "tag": "robsrevues-20",
+      "ok": true,
+      "checked": "2026-12-13T06:28:40.736Z"
     },
     "https://link.amazon/B06ec56DH": {
       "final": "https://www.amazon.com/dp/B0FKTH4V7V?th=1&linkCode=sl2&tag=robsrevues-20&linkId=067356f26ac2016de6b3828e599a6251&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-56c2e73befa91517&btn_type=ss&btn_ref=srctok-56c2e73befa91517",
