@@ -1,6 +1,6 @@
 {
   "tag": "robertarmst0e-20",
-  "checkedAt": "2026-12-15T04:26:18.486Z",
+  "checkedAt": "2026-12-15T04:32:33.297Z",
   "links": {
     "https://link.amazon/B0hCAWNWr": {
       "final": "https://www.amazon.com/dp/B0H12HW2H1?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.17IXFTK63CA0E&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.17IXFTK63CA0E_1797284071235&ascsubtag=srctok-6a4d76b47ec165bc&btn_type=ss&btn_ref=srctok-6a4d76b47ec165bc",
@@ -275,12 +275,33 @@
       "ok": true,
       "checked": "2026-12-11T06:15:55.181Z"
     },
+    "https://link.amazon/B0cNvThMV": {
+      "final": "https://www.amazon.com/dp/B0CKKPB8QG?asc_item-id=amzn1.vse.video.068eaa4d125e4349b58a9c50b949733b&th=1&linkCode=sl2&tag=robertarmst0e-20&linkId=18e1e0fe25c6b3745443a0bcd3087aac&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-1a28566c6c1b9391&btn_type=ss&btn_ref=srctok-1a28566c6c1b9391",
+      "asin": "B0CKKPB8QG",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-15T04:32:34.080Z"
+    },
+    "https://link.amazon/B07tNMKps": {
+      "final": "https://www.amazon.com/dp/B09NXGFSSB?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.1K8OIS55O8I4P&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.1K8OIS55O8I4P_1797282093623&ascsubtag=srctok-7cfd74271e99121c&btn_type=ss&btn_ref=srctok-7cfd74271e99121c",
+      "asin": "B09NXGFSSB",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-15T04:32:34.330Z"
+    },
     "https://link.amazon/B08MXWqCD": {
       "final": "https://www.amazon.com/dp/B0FKTH4V7V?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.3JQ7ZXC18UVP7&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.3JQ7ZXC18UVP7_1797281866398&ascsubtag=srctok-134791753690b13a&btn_type=ss&btn_ref=srctok-134791753690b13a",
       "asin": "B0FKTH4V7V",
       "tag": "robertarmst0e-20",
       "ok": true,
       "checked": "2026-12-15T04:20:06.201Z"
+    },
+    "https://link.amazon/B0cCVWIAa": {
+      "final": "https://www.amazon.com/Perimeter-Technologies-Two-Pack-Batteries-Invisible/dp/B00BR0CA0K?pd_rd_w=NnXmw&content-id=amzn1.sym.0cb10f30-7cd4-4985-9826-58b2c1174c19&pf_rd_p=0cb10f30-7cd4-4985-9826-58b2c1174c19&pf_rd_r=C84GDBJS58P9W27F70FC&pd_rd_wg=ljYpR&pd_rd_r=aa814449-aefb-46a4-a4e9-1e551d7f27ca&pd_rd_i=B00BR0CA0K&psc=1&linkCode=sl2&tag=robertarmst0e-20&linkId=daf455c7c9bd000a95e1cab5df33bc9e&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-4475430d2048bf06&btn_type=ss&btn_ref=srctok-4475430d2048bf06",
+      "asin": "B00BR0CA0K",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-15T04:32:34.456Z"
     }
   }
 }
