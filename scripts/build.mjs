@@ -245,6 +245,8 @@ const reviews = groups.map((g) => {
   const wide = !!yt && !ov.thumb && !tt?.thumb && !yt.thumbVertical;
   return {
     slug, title, description, productUrl, product: ov.product || null, published,
+    // overrides.json reviews[slug].lead: the video ID the page plays first (when a product has two full reviews).
+    lead: ov.lead || null,
     // Other stores (overrides.json reviews[slug].retailers: [{ "name": "Walmart", "url": "<affiliate link>" }]).
     retailers: (ov.retailers || []).filter((x) => x && x.name && x.url).map((x) => ({ name: x.name, url: retailerLink(x) })),
     isNew: (NOW - new Date(published)) / 3600000 <= 48,
@@ -602,6 +604,18 @@ function storefrontRow(id) {
 }
 
 // ---------- review pages ----------
+// Meta/video descriptions: whole sentences up to ~155 characters, never cut mid-word.
+const snippet = (s, max = 155) => {
+  const t = (s || '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max + 1);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  return end > 60 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '') + '…';
+};
+// Button label for one of several full reviews: the part of its title after the brand, trimmed.
+const btnTitle = (t) => { const s = cleanTitle(t).replace(/^[^|]*\|\s*/, '').replace(/\s*Review$/i, ''); return s.length > 44 ? s.slice(0, s.lastIndexOf(' ', 42)) + '…' : s; };
+// The thumbnail of one video (not the review card's), as an absolute URL.
+const videoThumb = (x, r) => { const t = x.thumbWide || x.thumb || x.thumbVertical; return t ? (t.startsWith('http') ? t : SITE + t) : absThumb(r); };
 const absThumb = (r) => { const t = r.thumbFallback || r.thumb; return t ? (t.startsWith('http') ? t : SITE + t) : SITE + '/og.png'; };
 function statsTable(r) {
   const cell = (n) => (n == null ? '—' : full(n));
@@ -628,11 +642,11 @@ function writeupHtml(r, w) {
 function reviewPage(r) {
   const w = writeups[r.slug];
   // Pages with a written review lead with the full-length video (the watch page Google indexes); others keep the Short first.
-  const first = (w && r.platforms.find((x) => x.kind === 'full')) || r.platforms[0];
+  const first = (r.lead && r.platforms.find((x) => x.url.includes(r.lead))) || (w && r.platforms.find((x) => x.kind === 'full')) || r.platforms[0];
   const cat = catOf(r.slug);
   const pagePath = [{ name: 'Home', url: '/' }, { name: 'Reviews', url: '/reviews/' }, ...(cat.id !== 'more' ? [{ name: cat.name, url: `/reviews/${cat.id}/` }] : []), { name: w?.seoTitle || r.title, url: `/reviews/${r.slug}/` }];
   const desc = sheetData.find((s) => s.slug === r.slug).description;
-  const metaDesc = w?.metaDescription || (desc.replace(/\s+/g, ' ').slice(0, 150) || `${cfg.name} reviews ${r.title}.`).trim();
+  const metaDesc = w?.metaDescription || snippet(desc) || `${cfg.name} reviews ${r.title}.`;
   const thumb = r.thumb ? `<img src="${esc(r.thumb)}" alt=""${r.thumbFallback ? ` data-fallback="${esc(r.thumbFallback)}"` : ''}>` : `<span class="rr-thumb__art" style="background:${r.tint}">${esc(r.art)}</span>`;
   const body = `${header(false)}
 <main class="page"><div class="wrap">
@@ -649,7 +663,7 @@ function reviewPage(r) {
       ${buyBox(r)}
       ${(r.productUrl || r.retailers.length) && !productImg(r) ? `<div style="display:flex;flex-direction:column;gap:8px;max-width:360px">${r.productUrl ? `<a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See on Amazon${icon.out}</a>` : ''}${r.retailers.map((x, i) => `<a class="rr-btn ${!r.productUrl && i === 0 ? 'rr-btn--primary' : 'rr-btn--secondary'}" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}<p class="rr-disclosure" style="margin:0">Affiliate link${r.retailers.length + (r.productUrl ? 1 : 0) > 1 ? 's' : ''}. I may earn a commission.</p></div>` : ''}
       ${desc && !w ? `<div class="page__desc">${descHtml(desc)}</div>` : ''}
-      <div class="row">${r.platforms.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind === 'full' ? 'Watch full review' : `Watch on ${pname(x.platform)}${x.kind === 'short' ? ' Short' : ''}`}</a>`).join('')}</div>
+      <div class="row">${r.platforms.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind === 'full' ? (r.platforms.filter((y) => y.kind === 'full').length > 1 ? `Watch: ${esc(btnTitle(x.title))}` : 'Watch full review') : `Watch on ${pname(x.platform)}${x.kind === 'short' ? ' Short' : ''}`}</a>`).join('')}</div>
       ${cfg.contactEmail && r.tab === 'reviews' ? `<p class="video-pitch"><strong>Brands &amp; businesses:</strong> want a video like this for your product? <a href="${esc(videoMail(r.title))}">Work with me</a></p>` : ''}
     </article>
   </div>
@@ -659,10 +673,12 @@ ${footer()}
 <script>${js}</script>`;
   const ld = [
     orgLd,
-    ...r.platforms.map((x, i) => ({
-      '@type': 'VideoObject', '@id': `${SITE}/reviews/${r.slug}/#video-${x.platform}`,
-      name: i === 0 ? r.title : `${r.title} (${pname(x.platform)})`,
-      description: metaDesc, thumbnailUrl: [absThumb(r)], uploadDate: x.publishedAt,
+    // One VideoObject: the video this page actually plays first. Google indexes at most one video per page,
+    // and the other platforms are only links. Its own thumbnail, title and upload date.
+    ...[first].map((x) => ({
+      '@type': 'VideoObject', '@id': `${SITE}/reviews/${r.slug}/#video`,
+      name: cleanTitle(x.title) || r.title,
+      description: metaDesc, thumbnailUrl: [videoThumb(x, r)], uploadDate: x.publishedAt,
       ...(x.durationSec ? { duration: isoDuration(x.durationSec) } : {}),
       ...(x.embedUrl ? { embedUrl: x.embedUrl.split('?')[0] } : {}), url: x.url,
       author: { '@id': SITE + '/#rob' }, publisher: { '@id': SITE + '/#org' },
