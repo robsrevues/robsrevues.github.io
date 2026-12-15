@@ -8,11 +8,15 @@
     { "id": "musical-instruments", "name": "Musical Instruments", "intro": "Mics, tuners and studio gear I actually play and record with." },
     { "id": "office-products", "name": "Office Products", "intro": "Desk and home-office gear." },
     { "id": "sports-outdoors", "name": "Sports & Outdoors", "intro": "Games and gear for the family." },
+    { "id": "pet-supplies", "name": "Pet Supplies", "intro": "Gear for our dog." },
     { "id": "health-household", "name": "Health & Household", "intro": "Sleep and wellness gear for the house." },
     { "id": "books", "name": "Books", "intro": "Books I've read and reviewed." },
     { "id": "more", "name": "More reviews", "intro": "" }
   ],
   "assign": {
+    "taiofan-vs-hothands-charge-it-or-shake-it-hunting-test-revie": "sports-outdoors",
+    "cute-hand-warmers-on-a-hunting-trip-rechargeable-review": "sports-outdoors",
+    "invisible-fence-collar-beeping-red-swap-the-battery-in-2-min": "pet-supplies",
     "5-years-on-the-ergodriven-topo-mini-standing-desk-mat": "office-products",
     "anker-maggo-3-in-1-review-the-charger-i-use-every-night-ipho": "electronics",
     "apple-magic-trackpad-review-do-you-need-one-with-a-mouse": "electronics",

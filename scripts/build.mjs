@@ -327,7 +327,7 @@ const orgLd = {
 };
 const personLd = { '@type': 'Person', '@id': SITE + '/#rob', name: cfg.author, url: SITE + '/', image: SITE + '/rob.jpg', sameAs: enabledPlatforms.map((k) => cfg.platforms[k].url) };
 
-function doc({ title, description, path, ld, body, ogImage, ogType = 'website', extraHead = '' }) {
+function doc({ title, description, path, ld, body, ogImage, ogType = 'website', extraHead = '', canonical = true }) {
   const url = SITE + path;
   const img = ogImage || SITE + '/og.png';
   return `<!doctype html>
@@ -338,7 +338,7 @@ function doc({ title, description, path, ld, body, ogImage, ogType = 'website', 
 <script>try{var t=localStorage.getItem("rr-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}">
+${canonical ? `<link rel="canonical" href="${url}">` : ''}
 <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="${esc(cfg.name)}">
@@ -701,17 +701,21 @@ const termsHtml = `
 <p>${contact[0].toUpperCase() + contact.slice(1)}.</p>`;
 
 // ---------- sitemap ----------
+// lastmod = when the page's content last really changed (newest video or written review), not the build day.
+// The site rebuilds every 2 hours for stats; stamping every page with today teaches Google to ignore lastmod.
+const lastmod = (r) => [writeups[r.slug]?.updated, ...r.platforms.map((p) => p.publishedAt)].filter(Boolean).map((d) => String(d).slice(0, 10)).sort().pop() || DAY;
+const newest = (list) => list.map(lastmod).sort().pop() || DAY;
 function sitemap() {
   const x = (s) => esc(s);
   const urls = [
-    `<url><loc>${SITE}/</loc><lastmod>${DAY}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`,
+    `<url><loc>${SITE}/</loc><lastmod>${newest(reviews.filter((r) => !r.noindex))}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`,
     ...reviews.filter((r) => !r.noindex).map((r) => {
       const v = r.platforms[0];
       const video = v.embedUrl ? `<video:video><video:thumbnail_loc>${x(absThumb(r))}</video:thumbnail_loc><video:title>${x(r.title)}</video:title><video:description>${x((r.description.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim() || r.title).slice(0, 2000))}</video:description><video:player_loc>${x(v.embedUrl.split('?')[0])}</video:player_loc>${v.durationSec ? `<video:duration>${Math.round(v.durationSec)}</video:duration>` : ''}<video:view_count>${r.views}</video:view_count><video:publication_date>${x(r.published)}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>` : '';
-      return `<url><loc>${SITE}/reviews/${r.slug}/</loc><lastmod>${DAY}</lastmod>${video}</url>`;
+      return `<url><loc>${SITE}/reviews/${r.slug}/</loc><lastmod>${lastmod(r)}</lastmod>${video}</url>`;
     }),
-    `<url><loc>${SITE}/reviews/</loc><lastmod>${DAY}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`,
-    ...byCat().map((c) => `<url><loc>${SITE}/reviews/${c.id}/</loc><lastmod>${DAY}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`),
+    `<url><loc>${SITE}/reviews/</loc><lastmod>${newest(indexable())}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`,
+    ...byCat().map((c) => `<url><loc>${SITE}/reviews/${c.id}/</loc><lastmod>${newest(c.list)}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`),
     `<url><loc>${SITE}/privacy/</loc></url>`,
     `<url><loc>${SITE}/terms/</loc></url>`,
   ];
@@ -741,7 +745,7 @@ for (const [from, to] of Object.entries(overrides.redirects || {})) {
 }
 await put('privacy/index.html', prosePage('/privacy/', 'Privacy policy', privacyHtml));
 await put('terms/index.html', prosePage('/terms/', 'Terms of service', termsHtml));
-await put('404.html', doc({ title: `Not found · ${cfg.name}`, description: cfg.description, path: '/404.html', ld: [orgLd], body: `${header(false)}<main class="page"><div class="wrap prose"><h1>That page isn't here.</h1><p>It may have moved. <a href="/">See every review</a>.</p></div></main>${footer()}` }));
+await put('404.html', doc({ title: `Not found · ${cfg.name}`, description: cfg.description, path: '/404.html', canonical: false, ld: [orgLd], body: `${header(false)}<main class="page"><div class="wrap prose"><h1>That page isn't here.</h1><p>It may have moved. <a href="/">See every review</a>.</p></div></main>${footer()}` }));
 await put('tiktok-callback/index.html', doc({
   title: `TikTok connected · ${cfg.name}`, description: 'TikTok login callback.', path: '/tiktok-callback/', ld: [orgLd],
   extraHead: '<meta name="robots" content="noindex">',
