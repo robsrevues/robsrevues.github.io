@@ -128,6 +128,16 @@
   ],
   "mippko-gooseneck-mic-attachment-2-year-review": [
     {
+      "src": "/gallery/mippko-gooseneck-mic-attachment-2-year-r-mippko-1c.jpg",
+      "file": "mippko-1c",
+      "alt": "Rob holding the Mippko gooseneck mic attachment in both hands at his desk"
+    },
+    {
+      "src": "/gallery/mippko-gooseneck-mic-attachment-2-year-r-mippko-1d.jpg",
+      "file": "mippko-1d",
+      "alt": "Rob bending the Mippko gooseneck mic attachment toward the camera"
+    },
+    {
       "src": "/gallery/mippko-gooseneck-mic-attachment-2-year-r-2.jpg",
       "file": "mippko-2",
       "alt": "Rob holding a microphone mounted on the Mippko gooseneck attachment"
@@ -224,6 +234,11 @@
       "alt": "Rob standing on the Ergodriven Topo Mini mat at his standing desk"
     },
     {
+      "src": "/gallery/5-years-on-the-ergodriven-topo-mini-stan-topo-1d.jpg",
+      "file": "topo-1d",
+      "alt": "Rob's shoe on the Ergodriven Topo Mini mat's raised edge"
+    },
+    {
       "src": "/gallery/5-years-on-the-ergodriven-topo-mini-stan-2.jpg",
       "file": "topo-2",
       "alt": "Rob holding up the Topo Mini mat to show its raised center"
@@ -288,6 +303,27 @@
       "src": "/gallery/yitahome-7-5ft-flocked-pencil-christmas-yitahome-1b.jpg",
       "file": "yitahome-1b",
       "alt": "Rob gesturing to the lit YITAHOME 7.5ft flocked pencil Christmas tree"
+    },
+    {
+      "src": "/gallery/yitahome-7-5ft-flocked-pencil-christmas-yitahome-2c.jpg",
+      "file": "yitahome-2c",
+      "alt": "Rob gesturing to the YITAHOME flocked pencil Christmas tree"
+    }
+  ],
+  "would-you-know-if-your-freezer-lost-power-briidea-power-outa": [
+    {
+      "src": "/gallery/would-you-know-if-your-freezer-lost-powe-briidea-1d.jpg",
+      "file": "briidea-1d",
+      "alt": "Rob holding the Briidea power outage alarm in his garage, next to the chest freezer"
+    }
+  ],
+  "conair-turbo-extremesteam-review-is-a-steamer-better-than-th": [
+    {
+      "src": "/gallery/conair-turbo-extremesteam-review-is-a-st-conair-1c.jpg",
+      "file": "conair-1c",
+      "alt": "Rob holding the Conair Turbo ExtremeSteam steamer up toward the camera in his closet",
+      "w": 1080,
+      "h": 810
     }
   ]
 }
