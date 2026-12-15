@@ -1,6 +1,6 @@
 {
   "tag": "robertarmst0e-20",
-  "checkedAt": "2026-12-15T04:18:36.150Z",
+  "checkedAt": "2026-12-15T04:20:05.974Z",
   "links": {
     "https://link.amazon/B0hCAWNWr": {
       "final": "https://www.amazon.com/dp/B0H12HW2H1?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.17IXFTK63CA0E&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.17IXFTK63CA0E_1797284071235&ascsubtag=srctok-6a4d76b47ec165bc&btn_type=ss&btn_ref=srctok-6a4d76b47ec165bc",
@@ -274,6 +274,13 @@
       "tag": "robsrevues-20",
       "ok": true,
       "checked": "2026-12-11T06:15:55.181Z"
+    },
+    "https://link.amazon/B08MXWqCD": {
+      "final": "https://www.amazon.com/dp/B0FKTH4V7V?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.3JQ7ZXC18UVP7&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.3JQ7ZXC18UVP7_1797281866398&ascsubtag=srctok-134791753690b13a&btn_type=ss&btn_ref=srctok-134791753690b13a",
+      "asin": "B0FKTH4V7V",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-15T04:20:06.201Z"
     }
   }
 }
