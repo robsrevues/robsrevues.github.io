@@ -21,6 +21,8 @@ const overrides = await readJSON(p('data/overrides.json'), { posts: {}, reviews:
 // Written reviews (first-hand notes from Rob) keyed by review slug. Shown under the video on /reviews/<slug>/.
 const writeups = await readJSON(p('data/writeups.json'), {});
 const relatedGroups = (await readJSON(p('data/related.json'), {})).groups || [];
+// Frames from Rob's own footage (public/gallery), with alt text describing what he's doing in each.
+const gallery = await readJSON(p('data/gallery.json'), {});
 // Amazon-style departments for /reviews/ and its category pages.
 const catData = await readJSON(p('data/categories.json'), { categories: [], assign: {} });
 const CATS = catData.categories.length ? catData.categories : [{ id: 'more', name: 'More reviews', intro: '' }];
@@ -648,6 +650,11 @@ function statsTable(r) {
   const foot = r.platforms.length > 1 ? `<tfoot><tr><td>Total</td><td>${cell(r.views)}</td><td>${cell(r.likes)}</td><td>${cell(r.comments)}</td><td class="up">${r.week ? '+' + compact(r.week) : '—'}</td></tr></tfoot>` : '';
   return `<div class="table-wrap"><table class="rr-table"><thead><tr><th scope="col">Platform</th><th scope="col">Views</th><th scope="col">Likes</th><th scope="col">Comments</th><th scope="col">7 days</th></tr></thead><tbody>${rows}</tbody>${foot}</table></div>`;
 }
+function galleryHtml(r) {
+  const g = gallery[r.slug];
+  if (!g?.length) return '';
+  return `<h2>From my video</h2><div class="writeup__gallery">${g.map((x) => `<img src="${esc(x.src)}" alt="${esc(x.alt)}" width="1200" height="900" loading="lazy" decoding="async">`).join('')}</div>`;
+}
 function writeupHtml(r, w) {
   const li = (a) => a.map((x) => `<li>${esc(x)}</li>`).join('');
   const links = (w.extraLinks || []).map((l) => `<a href="${esc(affiliate(l.url))}" rel="sponsored nofollow noopener" target="_blank">${esc(l.label)}</a>`).join(' · ');
@@ -660,6 +667,7 @@ function writeupHtml(r, w) {
   ${w.likes?.length ? `<h2>What I like</h2><ul>${li(w.likes)}</ul>` : ''}
   ${w.knowBefore?.length ? `<h2>Good to know before you buy</h2><ul>${li(w.knowBefore)}</ul>` : ''}
   ${w.forWho ? `<h2>Who it's for</h2><p>${esc(w.forWho)}</p>` : ''}
+  ${galleryHtml(r)}
   ${r.productUrl ? `<p class="writeup__cta"><a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See it on Amazon${icon.out}</a>${links ? `<span class="writeup__more">Also mentioned: ${links}</span>` : ''}</p><p class="rr-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>` : ''}
   <aside class="writeup__author"><img src="/rob.jpg" alt="" width="56" height="56" loading="lazy"><p><strong>Rob Armstrong</strong> reviews stuff we actually use at home, on camera, as a dad and an endless hobbyist. Everything on this page comes from using it ourselves. <a href="/#about">More about me</a></p></aside>
 </section>`;
@@ -767,14 +775,15 @@ function sitemap() {
     ...reviews.filter((r) => !r.noindex).map((r) => {
       const v = r.platforms[0];
       const video = v.embedUrl ? `<video:video><video:thumbnail_loc>${x(absThumb(r))}</video:thumbnail_loc><video:title>${x(r.title)}</video:title><video:description>${x((r.description.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim() || r.title).slice(0, 2000))}</video:description><video:player_loc>${x(v.embedUrl.split('?')[0])}</video:player_loc>${v.durationSec ? `<video:duration>${Math.round(v.durationSec)}</video:duration>` : ''}<video:view_count>${r.views}</video:view_count><video:publication_date>${x(r.published)}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>` : '';
-      return `<url><loc>${SITE}/reviews/${r.slug}/</loc><lastmod>${lastmod(r)}</lastmod>${video}</url>`;
+      const imgs = (gallery[r.slug] || []).map((g) => `<image:image><image:loc>${x(SITE + g.src)}</image:loc></image:image>`).join('');
+      return `<url><loc>${SITE}/reviews/${r.slug}/</loc><lastmod>${lastmod(r)}</lastmod>${imgs}${video}</url>`;
     }),
     `<url><loc>${SITE}/reviews/</loc><lastmod>${newest(indexable())}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`,
     ...byCat().map((c) => `<url><loc>${SITE}/reviews/${c.id}/</loc><lastmod>${newest(c.list)}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`),
     `<url><loc>${SITE}/privacy/</loc></url>`,
     `<url><loc>${SITE}/terms/</loc></url>`,
   ];
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls.join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
 // ---------- write ----------
