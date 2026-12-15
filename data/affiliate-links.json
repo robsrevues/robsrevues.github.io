@@ -1,7 +1,35 @@
 {
   "tag": "robertarmst0e-20",
-  "checkedAt": "2026-12-14T20:43:28.771Z",
+  "checkedAt": "2026-12-15T04:18:36.150Z",
   "links": {
+    "https://link.amazon/B0hCAWNWr": {
+      "final": "https://www.amazon.com/dp/B0H12HW2H1?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.17IXFTK63CA0E&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.17IXFTK63CA0E_1797284071235&ascsubtag=srctok-6a4d76b47ec165bc&btn_type=ss&btn_ref=srctok-6a4d76b47ec165bc",
+      "asin": "B0H12HW2H1",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-15T04:18:36.806Z"
+    },
+    "https://www.amazon.com/shop/robsrevues": {
+      "final": "https://www.amazon.com/shop/robsrevues",
+      "asin": null,
+      "tag": null,
+      "ok": true,
+      "checked": "2026-12-11T06:15:53.918Z"
+    },
+    "https://www.amazon.com/dp/B0FG7RQXJ9?tag=robertarmst0e-20": {
+      "final": "https://www.amazon.com/dp/B0FG7RQXJ9?tag=robertarmst0e-20",
+      "asin": "B0FG7RQXJ9",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-15T04:18:36.806Z"
+    },
+    "https://link.amazon/B0bdXj2gn": {
+      "final": "https://www.amazon.com/dp/B0FL6RTQ1S?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.39VGIPTD8QLCX&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.39VGIPTD8QLCX_1797295428800&ascsubtag=srctok-557f8d60fcc174e4&btn_type=ss&btn_ref=srctok-557f8d60fcc174e4",
+      "asin": "B0FL6RTQ1S",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-15T04:18:36.934Z"
+    },
     "https://link.amazon/B0aR6a112": {
       "final": "https://www.amazon.com/dp/B0FKTH4V7V?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.16ETJNET3L5CK&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.16ETJNET3L5CK_1797280186261&ascsubtag=srctok-592ab6d3e85c079c&btn_type=ss&btn_ref=srctok-592ab6d3e85c079c",
       "asin": "B0FKTH4V7V",
@@ -15,13 +43,6 @@
       "tag": "robertarmst0e-20",
       "ok": true,
       "checked": "2026-12-14T20:43:29.078Z"
-    },
-    "https://www.amazon.com/shop/robsrevues": {
-      "final": "https://www.amazon.com/shop/robsrevues",
-      "asin": null,
-      "tag": null,
-      "ok": true,
-      "checked": "2026-12-11T06:15:53.918Z"
     },
     "https://www.amazon.com/dp/B01KYVH2B4?tag=robsrevues-20": {
       "final": "https://www.amazon.com/dp/B01KYVH2B4?tag=robsrevues-20",
