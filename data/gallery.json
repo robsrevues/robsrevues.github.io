@@ -32,6 +32,11 @@
   ],
   "emporia-level-2-ev-charger-review-would-i-buy-it-again-1-5-y": [
     {
+      "src": "/gallery/emporia-level-2-ev-charger-review-would-emporia-1b.jpg",
+      "file": "emporia-1b",
+      "alt": "Rob holding the Emporia Level 2 EV charger's connector in his garage, next to the wall unit"
+    },
+    {
       "src": "/gallery/emporia-level-2-ev-charger-review-would-2.jpg",
       "file": "emporia-2",
       "alt": "Rob pointing to the Emporia Level 2 EV charger mounted on his garage wall next to his truck"
@@ -98,6 +103,11 @@
     }
   ],
   "lnniw-food-warming-mat-review-how-fast-does-it-heat-up-holid": [
+    {
+      "src": "/gallery/lnniw-food-warming-mat-review-how-fast-d-lnniw-1b.jpg",
+      "file": "lnniw-1b",
+      "alt": "Rob leaning on the counter beside covered dishes on the LNNIW food warming mat"
+    },
     {
       "src": "/gallery/lnniw-food-warming-mat-review-how-fast-d-2.jpg",
       "file": "lnniw-2",
@@ -224,6 +234,11 @@
       "src": "/gallery/apple-magic-trackpad-review-do-you-need-1.jpg",
       "file": "trackpad-1",
       "alt": "Rob holding the Apple Magic Trackpad at his desk"
+    },
+    {
+      "src": "/gallery/apple-magic-trackpad-review-do-you-need-trackpad-2b.jpg",
+      "file": "trackpad-2b",
+      "alt": "Rob holding up the Apple Magic Trackpad at his desk"
     }
   ],
   "taiofan-vs-hothands-charge-it-or-shake-it-hunting-test-revie": [
@@ -243,6 +258,36 @@
       "src": "/gallery/cute-hand-warmers-on-a-hunting-trip-rech-1.jpg",
       "file": "warmers-1",
       "alt": "Rob holding up two Taiofan rechargeable hand warmers showing their displays"
+    }
+  ],
+  "cuzn-uc-200-under-sink-water-filter-review-2-5-years-in-stil": [
+    {
+      "src": "/gallery/cuzn-uc-200-under-sink-water-filter-revi-cuzn-1b.jpg",
+      "file": "cuzn-1b",
+      "alt": "Rob at his kitchen sink with the faucet running, talking about the CuZn UC-200 under-sink filter"
+    }
+  ],
+  "ninja-professional-blender-why-did-we-buy-it-twice-review": [
+    {
+      "src": "/gallery/ninja-professional-blender-why-did-we-bu-ninja-1b.jpg",
+      "file": "ninja-1b",
+      "alt": "Rob with his hand on the Ninja Professional blender base, with the pitchers and food processor bowl lined up on the counter",
+      "w": 1200,
+      "h": 675
+    },
+    {
+      "src": "/gallery/ninja-professional-blender-why-did-we-bu-ninja-2b.jpg",
+      "file": "ninja-2b",
+      "alt": "Rob holding a Ninja single serve cup in his kitchen, with the blender and pitchers on the counter",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "yitahome-7-5ft-flocked-pencil-christmas-tree-review-taller-t": [
+    {
+      "src": "/gallery/yitahome-7-5ft-flocked-pencil-christmas-yitahome-1b.jpg",
+      "file": "yitahome-1b",
+      "alt": "Rob gesturing to the lit YITAHOME 7.5ft flocked pencil Christmas tree"
     }
   ]
 }

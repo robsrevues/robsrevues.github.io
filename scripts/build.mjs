@@ -653,7 +653,7 @@ function statsTable(r) {
 function galleryHtml(r) {
   const g = gallery[r.slug];
   if (!g?.length) return '';
-  return `<h2>From my video</h2><div class="writeup__gallery">${g.map((x) => `<img src="${esc(x.src)}" alt="${esc(x.alt)}" width="1200" height="900" loading="lazy" decoding="async">`).join('')}</div>`;
+  return `<h2>From my video</h2><div class="writeup__gallery">${g.map((x) => `<img src="${esc(x.src)}" alt="${esc(x.alt)}" width="${x.w || 1200}" height="${x.h || 900}" loading="lazy" decoding="async">`).join('')}</div>`;
 }
 function writeupHtml(r, w) {
   const li = (a) => a.map((x) => `<li>${esc(x)}</li>`).join('');
