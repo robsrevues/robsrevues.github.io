@@ -20,6 +20,7 @@ const meta = await readJSON(p(DATA, 'meta.json'), {});
 const overrides = await readJSON(p('data/overrides.json'), { posts: {}, reviews: {} });
 // Written reviews (first-hand notes from Rob) keyed by review slug. Shown under the video on /reviews/<slug>/.
 const writeups = await readJSON(p('data/writeups.json'), {});
+const relatedGroups = (await readJSON(p('data/related.json'), {})).groups || [];
 // Amazon-style departments for /reviews/ and its category pages.
 const catData = await readJSON(p('data/categories.json'), { categories: [], assign: {} });
 const CATS = catData.categories.length ? catData.categories : [{ id: 'more', name: 'More reviews', intro: '' }];
@@ -603,6 +604,30 @@ function storefrontRow(id) {
 </div></section>`;
 }
 
+// ---------- related reviews (internal links between review pages) ----------
+// Up to 4: the review's group in data/related.json first, then its department, most viewed first.
+function relatedReviews(r) {
+  const pool = indexable().filter((x) => x.slug !== r.slug);
+  const grp = (relatedGroups.find((g) => g.includes(r.slug)) || []).map((s) => pool.find((x) => x.slug === s)).filter(Boolean);
+  const dept = pool.filter((x) => catOf(x.slug) === catOf(r.slug) && !grp.includes(x)).sort((a, b) => b.views - a.views);
+  return [...grp, ...dept].slice(0, 4);
+}
+const relName = (x) => x.product || writeups[x.slug]?.seoTitle || x.title;
+const relThumb = (x) => x.platforms.find((v) => v.thumbWide)?.thumbWide || x.thumbFallback || x.thumb;
+function relatedHtml(r) {
+  const list = relatedReviews(r);
+  if (!list.length) return '';
+  const c = catOf(r.slug);
+  return `<section class="sf related" aria-labelledby="rel-h"><div class="wrap">
+  <div class="hub__head"><h2 id="rel-h">Related reviews</h2>${c ? `<a class="hub__all" href="/reviews/${c.id}/">All ${esc(c.name)} reviews</a>` : ''}</div>
+  <div class="sf__row">${list.map((x) => `<article class="sf-card">
+    <a class="sf-card__thumb" href="/reviews/${x.slug}/" tabindex="-1" aria-hidden="true">${relThumb(x) ? `<img src="${esc(relThumb(x))}" alt="" width="320" height="180" loading="lazy" decoding="async">` : ''}</a>
+    <h3 class="sf-card__title"><a href="/reviews/${x.slug}/">${esc(relName(x))}</a></h3>
+    ${x.productUrl ? `<a class="rr-card__buy" href="${esc(x.productUrl)}" rel="sponsored nofollow noopener" target="_blank">${icon.cart}See on Amazon<span class="sr-only"> (affiliate link)</span></a>` : ''}
+  </article>`).join('')}</div>
+</div></section>`;
+}
+
 // ---------- review pages ----------
 // Meta/video descriptions: whole sentences up to ~155 characters, never cut mid-word.
 const snippet = (s, max = 155) => {
@@ -668,7 +693,8 @@ function reviewPage(r) {
     </article>
   </div>
   ${w && first.vertical ? writeupHtml(r, w) : ''}
-</div></main>
+</div>
+${r.noindex ? '' : relatedHtml(r)}</main>
 ${footer()}
 <script>${js}</script>`;
   const ld = [

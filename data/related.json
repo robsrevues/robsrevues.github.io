@@ -1,0 +1,15 @@
+{
+  "_help": "Groups of review slugs that belong together (same room, same job, same series). Each review page shows up to 4 related reviews: its group first, then the rest of its department, most viewed first.",
+  "groups": [
+    ["taiofan-vs-hothands-charge-it-or-shake-it-hunting-test-revie", "cute-hand-warmers-on-a-hunting-trip-rechargeable-review"],
+    ["emporia-level-2-ev-charger-review-would-i-buy-it-again-1-5-y", "tesla-charger-ford-truck-focsprod-tesla-to-j1772-adapter-fir", "rough-country-soft-tonneau-cover-review-why-i-bought-it-twic"],
+    ["the-60-second-side-hustle-part-1-the-listen", "the-60-second-side-hustle-part-2-the-hook-trifecta-and-my-fa", "the-60-second-side-hustle-part-three-my-honest-review-9-10"],
+    ["krinner-tree-genie-xxl-my-3rd-christmas-with-this-tree-stand", "yitahome-7-5ft-flocked-pencil-christmas-tree-review-taller-t"],
+    ["shure-sm58-microphone-review", "mippko-gooseneck-mic-attachment-2-year-review", "my-quick-demonstration-of-the-fender-fct-2-clip-on-tuner"],
+    ["apple-magic-trackpad-review-do-you-need-one-with-a-mouse", "why-a-regular-usb-c-cable-wont-run-your-studio-display-anker", "anker-maggo-3-in-1-review-the-charger-i-use-every-night-ipho", "5-years-on-the-ergodriven-topo-mini-standing-desk-mat"],
+    ["gorilla-grip-can-opener-review-replacing-my-10-year-old-can-", "hiskrad-acacia-wood-meat-masher-review-better-than-my-spatul", "ninja-professional-blender-why-did-we-buy-it-twice-review", "tmiulu-air-fryer-liners-review-do-they-work-in-my-oven", "lnniw-food-warming-mat-review-how-fast-does-it-heat-up-holid"],
+    ["kids-or-a-pet-shark-stainstriker-review-worth-it", "do-gorilla-grip-rug-grippers-still-hold-after-a-year-review", "invisible-fence-collar-beeping-red-swap-the-battery-in-2-min"],
+    ["calm-me-plug-in-sound-machine-review-night-one-im-sold-part-", "homedics-humidifier-first-impressions"],
+    ["cuzn-uc-200-under-sink-water-filter-review-2-5-years-in-stil", "would-you-know-if-your-freezer-lost-power-briidea-power-outa"]
+  ]
+}
