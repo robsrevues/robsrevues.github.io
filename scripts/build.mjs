@@ -197,6 +197,19 @@ for (const L of groups.filter((g) => g.posts.some(isLongYt) && !g.posts.some((x)
   autoRedirects[standaloneSlug(S)] = L;
   L.posts.push(...S.posts); S.absorbed = true;
 }
+// Shorts often go up without an Amazon link (Shorts links aren't clickable), so the shared-link rule above misses them.
+// Rob uploads a full review and its Short back to back: a link-less Short pairs with the closest full review
+// posted within 60 minutes that doesn't already have a Short.
+const minutesBetween = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 60000;
+for (const S of groups.filter((g) => !g.absorbed && !g.forced && !g.posts.some(isLongYt) && g.posts.some((x) => x.platform === 'youtube' && x.thumbVertical) && !groupLinks(g).size)) {
+  const sAt = S.posts.find((x) => x.platform === 'youtube').publishedAt;
+  const L = groups.filter((g) => g !== S && !g.absorbed && !g.forced && g.posts.some(isLongYt) && !g.posts.some((x) => x.platform === 'youtube' && x.thumbVertical))
+    .map((g) => ({ g, d: minutesBetween(g.posts.find(isLongYt).publishedAt, sAt) }))
+    .filter((x) => x.d <= 60).sort((a, b) => a.d - b.d)[0]?.g;
+  if (!L) continue;
+  autoRedirects[standaloneSlug(S)] = L;
+  L.posts.push(...S.posts); S.absorbed = true;
+}
 for (let i = groups.length - 1; i >= 0; i--) if (groups[i].absorbed) groups.splice(i, 1);
 
 const usedSlugs = new Set();
