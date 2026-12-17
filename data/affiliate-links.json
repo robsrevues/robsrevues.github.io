@@ -1,7 +1,35 @@
 {
   "tag": "robertarmst0e-20",
-  "checkedAt": "2026-12-17T16:39:51.878Z",
+  "checkedAt": "2026-12-17T22:10:25.691Z",
   "links": {
+    "https://www.amazon.com/dp/B0DPV6Q119?tag=robertarmst0e-20": {
+      "final": "https://www.amazon.com/dp/B0DPV6Q119?tag=robertarmst0e-20",
+      "asin": "B0DPV6Q119",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-17T22:10:25.692Z"
+    },
+    "https://www.amazon.com/dp/B0GWP76TLM?tag=robertarmst0e-20": {
+      "final": "https://www.amazon.com/dp/B0GWP76TLM?tag=robertarmst0e-20",
+      "asin": "B0GWP76TLM",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-17T22:10:25.692Z"
+    },
+    "https://amzn.to/4D7mZQo": {
+      "final": "https://www.amazon.com/shop/robsrevues/list/2SRA28KDGY132?linkCode=spc&tag=robertarmst0e-20&domainId=influencer&asc_contentid=amzn1.ideas.2SRA28KDGY132",
+      "asin": null,
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-17T22:10:25.827Z"
+    },
+    "https://www.amazon.com/shop/robsrevues": {
+      "final": "https://www.amazon.com/shop/robsrevues",
+      "asin": null,
+      "tag": null,
+      "ok": true,
+      "checked": "2026-12-11T06:15:53.918Z"
+    },
     "https://link.amazon/B0eDTEhoY": {
       "final": "https://www.amazon.com/dp/B0GY8FSFXC?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.TPEOZHCC72AS&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.TPEOZHCC72AS_1797390425477&ascsubtag=srctok-73dabcf9a045deca&btn_type=ss&btn_ref=srctok-73dabcf9a045deca",
       "asin": "B0GY8FSFXC",
@@ -15,13 +43,6 @@
       "tag": "robertarmst0e-20",
       "ok": true,
       "checked": "2026-12-16T06:59:51.994Z"
-    },
-    "https://www.amazon.com/shop/robsrevues": {
-      "final": "https://www.amazon.com/shop/robsrevues",
-      "asin": null,
-      "tag": null,
-      "ok": true,
-      "checked": "2026-12-11T06:15:53.918Z"
     },
     "https://link.amazon/B0e7htxeq": {
       "final": "https://www.amazon.com/dp/B00E4X524S?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.YWHC65NOXPBA&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.YWHC65NOXPBA_1797279819770&ascsubtag=srctok-20f786be22fb4c9f&btn_type=ss&btn_ref=srctok-20f786be22fb4c9f",
