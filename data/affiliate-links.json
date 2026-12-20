@@ -1,18 +1,39 @@
 {
   "tag": "robertarmst0e-20",
-  "checkedAt": "2026-12-20T05:10:53.867Z",
+  "checkedAt": "2026-12-20T12:28:03.248Z",
   "links": {
-    "https://www.amazon.com/dp/B001T7QJ9O?tag=robertarmst0e-20": {
-      "final": "https://www.amazon.com/dp/B001T7QJ9O?tag=robertarmst0e-20",
-      "asin": "B001T7QJ9O",
+    "https://www.amazon.com/dp/B0HGMG1FVW?tag=robertarmst0e-20": {
+      "final": "https://www.amazon.com/dp/B0HGMG1FVW?tag=robertarmst0e-20",
+      "asin": "B0HGMG1FVW",
       "tag": "robertarmst0e-20",
       "ok": true,
-      "checked": "2026-12-18T08:23:19.398Z"
+      "checked": "2026-12-20T12:28:03.248Z"
     },
     "https://www.amazon.com/shop/robsrevues": {
       "final": "https://www.amazon.com/shop/robsrevues",
       "asin": null,
       "tag": null,
+      "ok": true,
+      "checked": "2026-12-18T08:23:19.398Z"
+    },
+    "https://www.amazon.com/dp/B0BHJ55LNQ?tag=robertarmst0e-20": {
+      "final": "https://www.amazon.com/dp/B0BHJ55LNQ?tag=robertarmst0e-20",
+      "asin": "B0BHJ55LNQ",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-20T12:28:03.248Z"
+    },
+    "https://www.amazon.com/dp/B0DFMCJ6SS?tag=robertarmst0e-20": {
+      "final": "https://www.amazon.com/dp/B0DFMCJ6SS?tag=robertarmst0e-20",
+      "asin": "B0DFMCJ6SS",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-20T12:28:03.248Z"
+    },
+    "https://www.amazon.com/dp/B001T7QJ9O?tag=robertarmst0e-20": {
+      "final": "https://www.amazon.com/dp/B001T7QJ9O?tag=robertarmst0e-20",
+      "asin": "B001T7QJ9O",
+      "tag": "robertarmst0e-20",
       "ok": true,
       "checked": "2026-12-18T08:23:19.398Z"
     },
@@ -104,8 +125,8 @@
       "final": "https://www.amazon.com/dp/B01KYVH2B4?tag=robsrevues-20",
       "asin": "B01KYVH2B4",
       "tag": "robsrevues-20",
-      "ok": true,
-      "checked": "2026-12-13T06:28:40.736Z"
+      "ok": false,
+      "checked": "2026-12-20T12:28:03.248Z"
     },
     "https://link.amazon/B057tVxUc": {
       "final": "https://www.amazon.com/dp/B0H2669YTB?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.1ZMNI3JFZYXK2&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.1ZMNI3JFZYXK2_1797280252997&ascsubtag=srctok-23b547cbe01573ef&btn_type=ss&btn_ref=srctok-23b547cbe01573ef",
