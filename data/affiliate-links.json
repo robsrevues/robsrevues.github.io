@@ -1,6 +1,6 @@
 {
   "tag": "robertarmst0e-20",
-  "checkedAt": "2026-12-22T21:30:58.080Z",
+  "checkedAt": "2026-12-22T22:09:32.435Z",
   "links": {
     "https://www.amazon.com/dp/B015TKUPIC?tag=robertarmst0e-20": {
       "final": "https://www.amazon.com/dp/B015TKUPIC?tag=robertarmst0e-20",
@@ -184,12 +184,12 @@
       "ok": false,
       "checked": "2026-12-18T08:23:20.218Z"
     },
-    "https://link.amazon/B00QeL4jg": {
-      "final": "https://www.amazon.com/clp/B0HL6GCY4M?referrer=https%3A%2F%2Fwww.amazon.com%2Fs%3Fk%3Da2z%2BNACS%2Badapter%26crid%3D3D20NRUJOKFSV%26sprefix%3Da2z%2Bnacs%2Badapter%252Caps%252C240%26ref%3Dnb_sb_noss_1%26ref_%3Dsx_zuma_gv%26qid%3D1796150248%26sr%3D1-2-zuma&queryString=%26qid%3D1796150248%26sr%3D1-2-zuma&keywords=a2z+NACS+adapter&qid=1796150248&sr=1-2-zuma&linkCode=sl2&tag=robsrevues-20&linkId=7498d50ed3c19dc00849e1818b419718&language=en_US&ref_=as_li_ss_tl&ascsubtag=srctok-5124db784669564e&btn_type=ss&btn_ref=srctok-5124db784669564e",
-      "asin": null,
-      "tag": "robsrevues-20",
-      "ok": false,
-      "checked": "2026-12-18T08:23:20.289Z"
+    "https://link.amazon/B0ahyouYX": {
+      "final": "https://www.amazon.com/dp/B0BQ89MBTR?linkCode=sl2&tag=robertarmst0e-20&linkId=d1daa24d59679df4d0d913b92fccb3fe&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-55a3640e94e86633&btn_type=ss&btn_ref=srctok-55a3640e94e86633",
+      "asin": "B0BQ89MBTR",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-22T21:20:15.991Z"
     },
     "https://www.amazon.com/dp/B0DL6L6HPG": {
       "final": "https://www.amazon.com/dp/B0DL6L6HPG",
@@ -358,13 +358,6 @@
       "tag": "robsrevues-20",
       "ok": false,
       "checked": "2026-12-18T08:23:21.320Z"
-    },
-    "https://link.amazon/B0ahyouYX": {
-      "final": "https://www.amazon.com/dp/B0BQ89MBTR?linkCode=sl2&tag=robertarmst0e-20&linkId=d1daa24d59679df4d0d913b92fccb3fe&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-55a3640e94e86633&btn_type=ss&btn_ref=srctok-55a3640e94e86633",
-      "asin": "B0BQ89MBTR",
-      "tag": "robertarmst0e-20",
-      "ok": true,
-      "checked": "2026-12-22T21:20:15.991Z"
     },
     "https://link.amazon/B0cNvThMV": {
       "final": "https://www.amazon.com/dp/B0CKKPB8QG?asc_item-id=amzn1.vse.video.068eaa4d125e4349b58a9c50b949733b&th=1&linkCode=sl2&tag=robertarmst0e-20&linkId=18e1e0fe25c6b3745443a0bcd3087aac&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-5d4ede7b20856952&btn_type=ss&btn_ref=srctok-5d4ede7b20856952",
