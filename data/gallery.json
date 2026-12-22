@@ -386,5 +386,30 @@
       "w": 1200,
       "h": 675
     }
+  ],
+  "fintie-kids-ipad-case-review-will-it-survive-my-kids": [
+    {
+      "src": "/gallery/fintie-kids-ipad-case-review-will-it-sur-1.jpg",
+      "file": "fintie-1b",
+      "alt": "Rob showing the fold-out stand on the back of the Fintie iPad case",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "popsicle-vs-dinner-roll-squishy-review-which-ones-sturdier-a": [
+    {
+      "src": "/gallery/popsicle-vs-dinner-roll-squishy-review-w-1.jpg",
+      "file": "squishy-1b",
+      "alt": "Rob holding the popsicle squishy up beside the dinner roll squishy",
+      "w": 1200,
+      "h": 1200
+    },
+    {
+      "src": "/gallery/popsicle-vs-dinner-roll-squishy-review-w-2.jpg",
+      "file": "squishy-2b",
+      "alt": "Rob with a dinner roll squishy in one hand and the popsicle squishy in the other",
+      "w": 1200,
+      "h": 1200
+    }
   ]
 }
