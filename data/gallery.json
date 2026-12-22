@@ -325,5 +325,66 @@
       "w": 1080,
       "h": 810
     }
+  ],
+  "howard-leight-impact-sport-review-spidey-senses-for-hunters-": [
+    {
+      "src": "/gallery/howard-leight-impact-sport-review-spidey-1.jpg",
+      "file": "howard-leight-1",
+      "alt": "Rob holding up the Howard Leight Impact Sport earmuffs",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "retevis-rt22-review-walkie-talkies-for-when-theres-no-cell-s": [
+    {
+      "src": "/gallery/retevis-rt22-review-walkie-talkies-for-w-1.jpg",
+      "file": "retevis-1",
+      "alt": "Rob showing the front of two Retevis RT22 walkie talkies",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "lemme-debloat-gummies-review-probiotic-gummy-that-tastes-lik": [
+    {
+      "src": "/gallery/lemme-debloat-gummies-review-probiotic-g-1.jpg",
+      "file": "lemme-1",
+      "alt": "Lemme Debloat gummies bottle held close to the camera",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "eyriphy-suede-slippers-review-looks-pricey-costs-less": [
+    {
+      "src": "/gallery/eyriphy-suede-slippers-review-looks-pric-2.jpg",
+      "file": "eyriphy-2",
+      "alt": "Rob holding an Eyriphy slipper to show its lining",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "chivalz-air-purifier-2-pack-review-how-quiet-is-sleep-mode": [
+    {
+      "src": "/gallery/chivalz-air-purifier-2-pack-review-how-q-1.jpg",
+      "file": "chivalz-1",
+      "alt": "Chivalz air purifier running with its blue light on",
+      "w": 1200,
+      "h": 675
+    }
+  ],
+  "goo-gone-oven-grill-cleaner-review-crusty-kamado-grates-in-1": [
+    {
+      "src": "/gallery/goo-gone-oven-grill-cleaner-review-crust-1.jpg",
+      "file": "goo-gone-1",
+      "alt": "Rob holding Goo Gone Oven and Grill Cleaner next to his kamado grill",
+      "w": 1200,
+      "h": 675
+    },
+    {
+      "src": "/gallery/goo-gone-oven-grill-cleaner-review-crust-2.jpg",
+      "file": "goo-gone-2",
+      "alt": "Cleaned grill grate beside the Goo Gone Oven and Grill Cleaner bottle",
+      "w": 1200,
+      "h": 675
+    }
   ]
 }

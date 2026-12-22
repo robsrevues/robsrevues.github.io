@@ -701,6 +701,7 @@ function reviewPage(r) {
     </article>
   </div>
   ${w && first.vertical ? writeupHtml(r, w) : ''}
+  ${!w && gallery[r.slug]?.length ? `<section class="writeup">${galleryHtml(r)}</section>` : ''}
 </div>
 ${r.noindex ? '' : relatedHtml(r)}</main>
 ${footer()}
