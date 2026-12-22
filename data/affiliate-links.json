@@ -1,13 +1,13 @@
 {
   "tag": "robertarmst0e-20",
-  "checkedAt": "2026-12-22T15:56:00.993Z",
+  "checkedAt": "2026-12-22T21:20:15.640Z",
   "links": {
-    "https://www.amazon.com/dp/B0HGMG1FVW?tag=robertarmst0e-20": {
-      "final": "https://www.amazon.com/dp/B0HGMG1FVW?tag=robertarmst0e-20",
-      "asin": "B0HGMG1FVW",
+    "https://www.amazon.com/dp/B015TKUPIC?tag=robertarmst0e-20": {
+      "final": "https://www.amazon.com/dp/B015TKUPIC?tag=robertarmst0e-20",
+      "asin": "B015TKUPIC",
       "tag": "robertarmst0e-20",
       "ok": true,
-      "checked": "2026-12-20T12:28:03.248Z"
+      "checked": "2026-12-22T21:20:15.641Z"
     },
     "https://www.amazon.com/shop/robsrevues": {
       "final": "https://www.amazon.com/shop/robsrevues",
@@ -15,6 +15,13 @@
       "tag": null,
       "ok": true,
       "checked": "2026-12-18T08:23:19.398Z"
+    },
+    "https://www.amazon.com/dp/B0HGMG1FVW?tag=robertarmst0e-20": {
+      "final": "https://www.amazon.com/dp/B0HGMG1FVW?tag=robertarmst0e-20",
+      "asin": "B0HGMG1FVW",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-20T12:28:03.248Z"
     },
     "https://www.amazon.com/dp/B0BHJ55LNQ?tag=robertarmst0e-20": {
       "final": "https://www.amazon.com/dp/B0BHJ55LNQ?tag=robertarmst0e-20",
@@ -351,6 +358,13 @@
       "tag": "robsrevues-20",
       "ok": false,
       "checked": "2026-12-18T08:23:21.320Z"
+    },
+    "https://link.amazon/B0ahyouYX": {
+      "final": "https://www.amazon.com/dp/B0BQ89MBTR?linkCode=sl2&tag=robertarmst0e-20&linkId=d1daa24d59679df4d0d913b92fccb3fe&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-55a3640e94e86633&btn_type=ss&btn_ref=srctok-55a3640e94e86633",
+      "asin": "B0BQ89MBTR",
+      "tag": "robertarmst0e-20",
+      "ok": true,
+      "checked": "2026-12-22T21:20:15.991Z"
     },
     "https://link.amazon/B0cNvThMV": {
       "final": "https://www.amazon.com/dp/B0CKKPB8QG?asc_item-id=amzn1.vse.video.068eaa4d125e4349b58a9c50b949733b&th=1&linkCode=sl2&tag=robertarmst0e-20&linkId=18e1e0fe25c6b3745443a0bcd3087aac&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-5d4ede7b20856952&btn_type=ss&btn_ref=srctok-5d4ede7b20856952",
