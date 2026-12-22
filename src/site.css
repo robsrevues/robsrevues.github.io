@@ -374,3 +374,24 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sf__row{ width: 100%; max-width: 100%; }
 .sf-card .rr-thumb__dur{ background: #141517; }
 .sf__row, .sf-card{ position: relative; }
+
+/* Featured videos (home): Rob's hand-picked best reviews, data/featured.json */
+.feat{ padding: 40px 0 16px; }
+.feat .hub__head h2{ margin: 0; font: 800 28px/1.15 var(--font-display); color: var(--ink); }
+.feat__lede{ margin: 0 0 20px; max-width: 60ch; color: var(--ink-muted); font: 400 16px/1.5 var(--font-sans); }
+.feat__grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.feat-card{ display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); overflow: hidden; min-width: 0; }
+.feat-card__thumb{ position: relative; display: block; aspect-ratio: 16 / 9; background: var(--surface-2); }
+.feat-card__thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.feat-card__play{ position: absolute; left: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: var(--radius-pill); background: var(--marker); color: var(--marker-ink); display: grid; place-items: center; }
+.feat-card__play svg{ width: 18px; height: 18px; margin-left: 2px; }
+.feat-card__body{ display: flex; flex-direction: column; gap: 8px; padding: 16px; flex: 1; }
+.feat-card__title{ margin: 0; font: 700 18px/1.25 var(--font-display); }
+.feat-card__title a{ color: var(--ink); text-decoration: none; }
+.feat-card__title a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+.feat-card__verdict{ margin: 0; font: 400 15px/1.5 var(--font-sans); color: var(--ink); }
+.feat-card__meta{ margin: 0; font: 500 13px/18px var(--font-sans); color: var(--ink-muted); }
+.feat-card .rr-card__buy{ align-self: flex-start; margin-top: auto; }
+.feat__depts{ margin: 20px 0 0; font: 400 15px/1.6 var(--font-sans); color: var(--ink-muted); }
+.feat__depts a{ color: var(--ink); }
+@media (max-width: 640px){ .feat__grid{ grid-template-columns: 1fr; } .feat .hub__head h2{ font-size: 24px; } }

@@ -20,6 +20,8 @@ const meta = await readJSON(p(DATA, 'meta.json'), {});
 const overrides = await readJSON(p('data/overrides.json'), { posts: {}, reviews: {} });
 // Written reviews (first-hand notes from Rob) keyed by review slug. Shown under the video on /reviews/<slug>/.
 const writeups = await readJSON(p('data/writeups.json'), {});
+// Rob's hand-picked best reviews, shown first on home (data/featured.json).
+const featuredSlugs = (await readJSON(p('data/featured.json'), { reviews: [] })).reviews || [];
 const relatedGroups = (await readJSON(p('data/related.json'), {})).groups || [];
 // Frames from Rob's own footage (public/gallery), with alt text describing what he's doing in each.
 const gallery = await readJSON(p('data/gallery.json'), {});
@@ -412,6 +414,35 @@ const sheetData = reviews.map((r) => ({
   views: r.views, likes: r.likes, comments: r.comments, week: r.week,
 }));
 
+// First sentence of a verdict; a leading question keeps its answer ("Would I buy it again? Yes, ...").
+const firstSentence = (t) => { const m = (t || '').match(/^.+?[.!?](\s|$)/); const a = (m ? m[0] : t || '').trim(); return a.endsWith('?') ? a + ' ' + firstSentence((t || '').slice(m[0].length)) : a; };
+const featured = () => featuredSlugs.map((s) => reviews.find((r) => r.slug === s)).filter((r) => r && !r.noindex);
+function featuredHtml() {
+  const list = featured();
+  if (!list.length) return '';
+  const total = indexable().length;
+  return `<section class="feat" id="featured" aria-labelledby="feat-h"><div class="wrap">
+  <div class="hub__head"><h2 id="feat-h">Featured videos</h2><a class="hub__all" href="/reviews/">All ${total} reviews</a></div>
+  <p class="feat__lede">My best work, all in one spot. Every one of these is a product we actually use in our house.</p>
+  <div class="feat__grid">${list.map((x) => {
+    const w = writeups[x.slug];
+    const c = catOf(x.slug);
+    const plats = [...new Set(x.platforms.map((v) => pname(v.platform)))].join(' + ');
+    return `<article class="feat-card">
+    <a class="feat-card__thumb" href="/reviews/${x.slug}/" tabindex="-1" aria-hidden="true">${relThumb(x) ? `<img src="${esc(relThumb(x))}" alt="" width="480" height="270" loading="lazy" decoding="async">` : ''}<span class="feat-card__play">${icon.play || ''}</span></a>
+    <div class="feat-card__body">
+      <span class="rr-label">${esc(c.name)}</span>
+      <h3 class="feat-card__title"><a href="/reviews/${x.slug}/">${esc(relName(x))}</a></h3>
+      ${w?.verdict ? `<p class="feat-card__verdict">${esc(firstSentence(w.verdict))}</p>` : ''}
+      <p class="feat-card__meta">${x.views ? `${compact(x.views)} views · ` : ''}${esc(plats)}</p>
+      ${x.productUrl ? `<a class="rr-card__buy" href="${esc(x.productUrl)}" rel="sponsored nofollow noopener" target="_blank">${icon.cart}See on Amazon<span class="sr-only"> (affiliate link)</span></a>` : ''}
+    </div>
+  </article>`;
+  }).join('')}</div>
+  <p class="feat__depts">Browse every review by department: ${byCat().map((c) => `<a href="/reviews/${c.id}/">${esc(c.name)}</a> (${c.list.length})`).join(', ')}.</p>
+</div></section>`;
+}
+
 function homeBody({ embeds }) {
   const wk = (n, label = 'this week') => (totals.hasWeek && n ? `+${n < 10000 ? full(n) : compact(n)} ${label}` : '');
   const grid = reviews.length
@@ -440,6 +471,7 @@ ${pitchPlayer()}
   </div>
 </div></section>
 
+${featuredHtml()}
 <section class="reviews" id="reviews" aria-labelledby="reviews-title">
   <div class="toolbar"><div class="wrap">
     <h2 id="reviews-title" class="sr-only">Videos</h2>
@@ -492,6 +524,7 @@ const homeLd = [
   { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: cfg.name, description: cfg.description, publisher: { '@id': SITE + '/#org' } },
   orgLd, personLd,
   ...(P ? [{ '@type': 'VideoObject', name: P.title, description: P.description, thumbnailUrl: SITE + P.poster, contentUrl: SITE + P.video, uploadDate: P.uploaded, duration: `PT${Math.round(P.durationSec)}S`, author: { '@id': SITE + '/#rob' }, publisher: { '@id': SITE + '/#org' } }] : []),
+  ...(featured().length ? [{ '@type': 'ItemList', name: `${cfg.name}: featured reviews`, itemListElement: featured().map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/reviews/${r.slug}/`, name: r.product || writeups[r.slug]?.seoTitle || r.title })) }] : []),
   { '@type': 'ItemList', name: `${cfg.name}: all reviews`, itemListElement: reviews.filter((r) => !r.noindex).map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/reviews/${r.slug}/`, name: r.title })) },
 ];
 const homeTitle = `${cfg.name} · Honest product reviews on ${enabledPlatforms.map(pname).join(' and ')}`;
@@ -820,6 +853,16 @@ await put('tiktok-callback/index.html', doc({
 <script>(function(){var q=new URLSearchParams(location.search);var c=q.get('code');var e=q.get('error_description')||q.get('error');document.getElementById('code').textContent=c||'';if(!c)document.getElementById('msg').textContent=e?('TikTok returned an error: '+e):'No code found. Start the login again from the script.';})();</script>`,
 }));
 await put('sitemap.xml', sitemap());
+// llms.txt: a plain-text map of the site for AI search tools (ChatGPT, Perplexity, Gemini, Claude).
+// Only facts already on the site: product names, departments, and Rob's own verdicts from data/writeups.json.
+await put('llms.txt', [
+  `# ${cfg.name}`, '',
+  `> ${cfg.description}`, '',
+  `${cfg.name} is run by ${cfg.author}. Every review is of a product he uses at home, filmed on camera. Videos are on YouTube (${cfg.platforms.youtube.url}) and TikTok (${cfg.platforms.tiktok.url}). Amazon links on the site are affiliate links.`, '',
+  ...(featured().length ? ['## Featured reviews', ...featured().map((r) => `- [${relName(r)}](${SITE}/reviews/${r.slug}/): ${firstSentence(writeups[r.slug]?.verdict || '') || 'Video review.'}`), ''] : []),
+  ...byCat().flatMap((c) => [`## ${c.name}`, ...(c.intro ? [c.intro] : []), ...c.list.map((r) => `- [${relName(r)}](${SITE}/reviews/${r.slug}/)${writeups[r.slug]?.verdict ? `: ${firstSentence(writeups[r.slug].verdict)}` : ''}`), '']),
+  '## More', `- [All reviews by department](${SITE}/reviews/)`, `- [Work with me (brands)](${SITE}/#work-with-me)`, '',
+].join('\n'));
 await put('robots.txt', `User-agent: *\nAllow: /\nDisallow: /tiktok-callback/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 await put('CNAME', new URL(SITE).hostname + '\n');
 
