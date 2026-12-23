@@ -422,24 +422,25 @@ function featuredHtml() {
   if (!list.length) return '';
   const total = indexable().length;
   return `<section class="feat" id="featured" aria-labelledby="feat-h"><div class="wrap">
-  <div class="hub__head"><h2 id="feat-h">Featured videos</h2><a class="hub__all" href="/reviews/">All ${total} reviews</a></div>
+  <div class="hub__head"><h2 id="feat-h">Featured videos</h2>${list.length > 1 ? `<div class="feat__nav"><button class="feat__btn" type="button" data-dir="-1" aria-label="Previous featured video" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="feat__btn" type="button" data-dir="1" aria-label="Next featured video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>` : ''}</div>
   <p class="feat__lede">My best work, all in one spot. Every one of these is a product we actually use in our house.</p>
-  <div class="feat__grid">${list.map((x) => {
+  <div class="feat__rail"><div class="feat__grid" id="feat-grid" role="list">${list.map((x) => {
     const w = writeups[x.slug];
     const c = catOf(x.slug);
     const plats = [...new Set(x.platforms.map((v) => pname(v.platform)))].join(' + ');
-    return `<article class="feat-card">
+    return `<article class="feat-card" role="listitem">
     <a class="feat-card__thumb" href="/reviews/${x.slug}/" tabindex="-1" aria-hidden="true">${relThumb(x) ? `<img src="${esc(relThumb(x))}" alt="" width="480" height="270" loading="lazy" decoding="async">` : ''}<span class="feat-card__play">${icon.play || ''}</span></a>
     <div class="feat-card__body">
       <span class="rr-label">${esc(c.name)}</span>
       <h3 class="feat-card__title"><a href="/reviews/${x.slug}/">${esc(relName(x))}</a></h3>
       ${w?.verdict ? `<p class="feat-card__verdict">${esc(firstSentence(w.verdict))}</p>` : ''}
-      <p class="feat-card__meta">${x.views ? `${compact(x.views)} views · ` : ''}${esc(plats)}</p>
+      <p class="feat-card__meta">${esc(plats)}</p>
       ${x.productUrl ? `<a class="rr-card__buy" href="${esc(x.productUrl)}" rel="sponsored nofollow noopener" target="_blank">${icon.cart}See on Amazon<span class="sr-only"> (affiliate link)</span></a>` : ''}
     </div>
   </article>`;
-  }).join('')}</div>
-  <p class="feat__depts">Browse every review by department: ${byCat().map((c) => `<a href="/reviews/${c.id}/">${esc(c.name)}</a> (${c.list.length})`).join(', ')}.</p>
+  }).join('')}</div></div>
+  <script>(()=>{const g=document.getElementById('feat-grid');if(!g)return;const bs=[...document.querySelectorAll('.feat__btn')];const step=()=>{const c=g.firstElementChild;return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(g).columnGap||20):g.clientWidth};const upd=()=>{if(bs.length){bs[0].disabled=g.scrollLeft<4;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;}};bs.forEach(b=>b.addEventListener('click',()=>g.scrollBy({left:step()*Number(b.dataset.dir),behavior:'smooth'})));g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();</script>
+  <p class="feat__depts"><a class="hub__all" href="/reviews/">All ${total} reviews</a> · Browse by department: ${byCat().map((c) => `<a href="/reviews/${c.id}/">${esc(c.name)}</a> (${c.list.length})`).join(', ')}.</p>
 </div></section>`;
 }
 
