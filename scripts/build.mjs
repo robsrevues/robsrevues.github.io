@@ -311,7 +311,7 @@ function pitchPlayer() {
       <source src="${esc(P.video)}" type="video/mp4">
       <track kind="captions" src="${esc(P.captions)}" srclang="en" label="English" default>
     </video>
-    <button class="pitch__play" type="button" hidden>${icon.play}<span>Watch my 1-minute intro</span></button>
+    <button class="pitch__play" type="button" hidden>${icon.play}<span>Watch my UGC reel</span></button>
   </div>`;
 }
 
