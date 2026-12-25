@@ -1,6 +1,6 @@
 {
   "tag": "robertarmst0e-20",
-  "checkedAt": "2026-12-25T06:14:17.354Z",
+  "checkedAt": "2026-12-25T14:00:20.551Z",
   "links": {
     "https://www.amazon.com/dp/B015TKUPIC?tag=robertarmst0e-20": {
       "final": "https://www.amazon.com/dp/B015TKUPIC?tag=robertarmst0e-20",
@@ -14,7 +14,7 @@
       "asin": null,
       "tag": null,
       "ok": true,
-      "checked": "2026-12-18T08:23:19.398Z"
+      "checked": "2026-12-25T14:00:20.552Z"
     },
     "https://www.amazon.com/dp/B0HGMG1FVW?tag=robertarmst0e-20": {
       "final": "https://www.amazon.com/dp/B0HGMG1FVW?tag=robertarmst0e-20",
@@ -42,14 +42,14 @@
       "asin": "B001T7QJ9O",
       "tag": "robertarmst0e-20",
       "ok": true,
-      "checked": "2026-12-18T08:23:19.398Z"
+      "checked": "2026-12-25T14:00:20.552Z"
     },
     "https://www.amazon.com/dp/B00KDZHLNG?tag=robertarmst0e-20": {
       "final": "https://www.amazon.com/dp/B00KDZHLNG?tag=robertarmst0e-20",
       "asin": "B00KDZHLNG",
       "tag": "robertarmst0e-20",
       "ok": true,
-      "checked": "2026-12-18T08:23:19.398Z"
+      "checked": "2026-12-25T14:00:20.552Z"
     },
     "https://www.amazon.com/dp/B0DPV6Q119?tag=robertarmst0e-20": {
       "final": "https://www.amazon.com/dp/B0DPV6Q119?tag=robertarmst0e-20",
@@ -150,39 +150,39 @@
       "checked": "2026-12-21T23:04:51.860Z"
     },
     "https://link.amazon/B05lQ0BKm": {
-      "final": "https://www.amazon.com/dp/B0CF56WHV4?th=1&linkCode=sl2&tag=robsrevues-20&linkId=772529aa101f7272aa73677b11b24ddd&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-5cba25ca16a5ac8e&btn_type=ss&btn_ref=srctok-5cba25ca16a5ac8e",
+      "final": "https://www.amazon.com/dp/B0CF56WHV4?th=1&linkCode=sl2&tag=robsrevues-20&linkId=772529aa101f7272aa73677b11b24ddd&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-34d1f41d86edf485&btn_type=ss&btn_ref=srctok-34d1f41d86edf485",
       "asin": "B0CF56WHV4",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:19.915Z"
+      "checked": "2026-12-25T14:00:20.684Z"
     },
     "https://link.amazon/B06cWaWOo": {
-      "final": "https://www.amazon.com/dp/B0GH9R927H?th=1&linkCode=sl2&tag=robsrevues-20&linkId=884462ee7f13a37388bc09a4566be305&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-20ac572327638935&btn_type=ss&btn_ref=srctok-20ac572327638935",
+      "final": "https://www.amazon.com/dp/B0GH9R927H?th=1&linkCode=sl2&tag=robsrevues-20&linkId=884462ee7f13a37388bc09a4566be305&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-563048be2307a222&btn_type=ss&btn_ref=srctok-563048be2307a222",
       "asin": "B0GH9R927H",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:19.983Z"
+      "checked": "2026-12-25T14:00:20.755Z"
     },
     "https://link.amazon/B0e1WKaWF": {
-      "final": "https://www.amazon.com/dp/B0DXZCXK2C?coliid=I1OKZNB5FY8DD3&colid=3FWTOC3DVYBNA&th=1&linkCode=sl2&tag=robsrevues-20&linkId=6dd8506949783c108fd55f0e89866f63&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-2c9bae6d2436c654&btn_type=ss&btn_ref=srctok-2c9bae6d2436c654",
+      "final": "https://www.amazon.com/dp/B0DXZCXK2C?coliid=I1OKZNB5FY8DD3&colid=3FWTOC3DVYBNA&th=1&linkCode=sl2&tag=robsrevues-20&linkId=6dd8506949783c108fd55f0e89866f63&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-4313ed80d5b3d9a1&btn_type=ss&btn_ref=srctok-4313ed80d5b3d9a1",
       "asin": "B0DXZCXK2C",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.062Z"
+      "checked": "2026-12-25T14:00:20.812Z"
     },
     "https://link.amazon/B02NKgBxZ": {
-      "final": "https://www.amazon.com/dp/B07V91437Y?th=1&linkCode=sl2&tag=robsrevues-20&linkId=967bc791c970ffe806ea6192043ecf1e&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-7b39928c8f2e57d7&btn_type=ss&btn_ref=srctok-7b39928c8f2e57d7",
+      "final": "https://www.amazon.com/dp/B07V91437Y?th=1&linkCode=sl2&tag=robsrevues-20&linkId=967bc791c970ffe806ea6192043ecf1e&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-747020530f9438f2&btn_type=ss&btn_ref=srctok-747020530f9438f2",
       "asin": "B07V91437Y",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.139Z"
+      "checked": "2026-12-25T14:00:20.874Z"
     },
     "https://link.amazon/B0guZOC2Q": {
-      "final": "https://www.amazon.com/EMPORIA-Level-Charger-Compatible-Tesla/dp/B0CKKPB8QG?crid=AA0MQRIS4B9X&dib=eyJ2IjoiMSJ9.IQcQU9mC_I63TmM_-d8cL9rIUytla5D3TmMcz1G8eekJJuTi8ducGvR2ULoFlFav12yQ8uOlWuL6zFf_ZRO2UwbgpUXt294E5_jMaFUV_0QpE5uxYBouSfIpDMwDHIdyFVoe3Ym6dQx1tdRYgo01cR-kgjNOt2aOyLkRFxGBFbrGkMS1ZOy4_eYSOmfIsIJFmnoEWDWRZiYWq1sLkVTxhDiJ6PK8mJzroso_WnTgYE3ddGHT9C7iCLn_R71NTXu_NdR2BTS0YTGdEfSJ7vlPC_QL57I_TQr6DHr1rOLX-K4.Wb5x2TLZxK5X50MGtzUIY0ilih-xi_lkhMbi4cEs_io&dib_tag=se&keywords=emporia%2Bev%2Bcharger%2Blevel%2B2&qid=1796150038&sprefix=emporia%2Caps%2C251&sr=8-6&th=1&linkCode=sl2&tag=robsrevues-20&linkId=59e788b5e9e7f6dde62f1180c8377ef1&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-7703db943d521ea9&btn_type=ss&btn_ref=srctok-7703db943d521ea9",
+      "final": "https://www.amazon.com/EMPORIA-Level-Charger-Compatible-Tesla/dp/B0CKKPB8QG?crid=AA0MQRIS4B9X&dib=eyJ2IjoiMSJ9.IQcQU9mC_I63TmM_-d8cL9rIUytla5D3TmMcz1G8eekJJuTi8ducGvR2ULoFlFav12yQ8uOlWuL6zFf_ZRO2UwbgpUXt294E5_jMaFUV_0QpE5uxYBouSfIpDMwDHIdyFVoe3Ym6dQx1tdRYgo01cR-kgjNOt2aOyLkRFxGBFbrGkMS1ZOy4_eYSOmfIsIJFmnoEWDWRZiYWq1sLkVTxhDiJ6PK8mJzroso_WnTgYE3ddGHT9C7iCLn_R71NTXu_NdR2BTS0YTGdEfSJ7vlPC_QL57I_TQr6DHr1rOLX-K4.Wb5x2TLZxK5X50MGtzUIY0ilih-xi_lkhMbi4cEs_io&dib_tag=se&keywords=emporia%2Bev%2Bcharger%2Blevel%2B2&qid=1796150038&sprefix=emporia%2Caps%2C251&sr=8-6&th=1&linkCode=sl2&tag=robsrevues-20&linkId=59e788b5e9e7f6dde62f1180c8377ef1&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-36e424d5c4b2e8f8&btn_type=ss&btn_ref=srctok-36e424d5c4b2e8f8",
       "asin": "B0CKKPB8QG",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.218Z"
+      "checked": "2026-12-25T14:00:20.932Z"
     },
     "https://link.amazon/B0ahyouYX": {
       "final": "https://www.amazon.com/dp/B0BQ89MBTR?linkCode=sl2&tag=robertarmst0e-20&linkId=d1daa24d59679df4d0d913b92fccb3fe&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-55a3640e94e86633&btn_type=ss&btn_ref=srctok-55a3640e94e86633",
@@ -196,7 +196,7 @@
       "asin": "B0DL6L6HPG",
       "tag": null,
       "ok": false,
-      "checked": "2026-12-18T08:23:20.289Z"
+      "checked": "2026-12-25T14:00:20.932Z"
     },
     "https://link.amazon/B08w7gHTe": {
       "final": "https://www.amazon.com/dp/B0DL6L6HPG?th=1&linkCode=sl2&tag=robsrevues-20&linkId=1f2edea981c8d7f05dfee840d079d5aa&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-44b88a461e26faa0&btn_type=ss&btn_ref=srctok-44b88a461e26faa0",
@@ -206,25 +206,25 @@
       "checked": "2026-12-21T05:48:25.277Z"
     },
     "https://link.amazon/B0ctUF9rC": {
-      "final": "https://www.amazon.com/dp/B000923524?plpRedirect=mhFallback&th=1&linkCode=sl2&tag=robsrevues-20&linkId=8a2c8c531c55a1d1e40e9fd8f2d79e5e&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-54922b3fdd38f9b2&btn_type=ss&btn_ref=srctok-54922b3fdd38f9b2",
+      "final": "https://www.amazon.com/dp/B000923524?plpRedirect=mhFallback&th=1&linkCode=sl2&tag=robsrevues-20&linkId=8a2c8c531c55a1d1e40e9fd8f2d79e5e&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-264d47c476030100&btn_type=ss&btn_ref=srctok-264d47c476030100",
       "asin": "B000923524",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.356Z"
+      "checked": "2026-12-25T14:00:20.987Z"
     },
     "https://link.amazon/B0hL5x10f": {
-      "final": "https://www.amazon.com/dp/B0FJLZKJB9?linkCode=sl2&tag=robsrevues-20&linkId=18a7303bdbc589a86ce82fd22d5c2a09&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-7c1de2a2cf36c02e&btn_type=ss&btn_ref=srctok-7c1de2a2cf36c02e",
+      "final": "https://www.amazon.com/dp/B0FJLZKJB9?linkCode=sl2&tag=robsrevues-20&linkId=18a7303bdbc589a86ce82fd22d5c2a09&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-0138f65e9d9d2725&btn_type=ss&btn_ref=srctok-0138f65e9d9d2725",
       "asin": "B0FJLZKJB9",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.428Z"
+      "checked": "2026-12-25T14:00:21.046Z"
     },
     "https://link.amazon/B08FaQGdB": {
-      "final": "https://www.amazon.com/dp/B0CBSZR9NF?ie=UTF8&s=psc&ASIN=B0CBSZR9NF&th=1&linkCode=sl2&tag=robsrevues-20&linkId=87b32abb730763510bb1295f083483de&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-6b239bc981a60698&btn_type=ss&btn_ref=srctok-6b239bc981a60698",
+      "final": "https://www.amazon.com/dp/B0CBSZR9NF?ie=UTF8&s=psc&ASIN=B0CBSZR9NF&th=1&linkCode=sl2&tag=robsrevues-20&linkId=87b32abb730763510bb1295f083483de&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-1e4457776ad7e5a7&btn_type=ss&btn_ref=srctok-1e4457776ad7e5a7",
       "asin": "B0CBSZR9NF",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.501Z"
+      "checked": "2026-12-25T14:00:21.113Z"
     },
     "https://link.amazon/B0cQQGSac": {
       "final": "https://www.amazon.com/dp/B0CBSZR9NF?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.1VMDD5UK9UCI7&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.1VMDD5UK9UCI7_1797280229001&ascsubtag=srctok-40d1ece274cc3a30&btn_type=ss&btn_ref=srctok-40d1ece274cc3a30",
@@ -234,18 +234,18 @@
       "checked": "2026-12-21T23:04:51.983Z"
     },
     "https://link.amazon/B0195PEI8": {
-      "final": "https://www.amazon.com/dp/B0FPBL5N6Z?th=1&linkCode=sl2&tag=robsrevues-20&linkId=66fe4b16f955e7937e22038184019738&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-700fe41e468e04e4&btn_type=ss&btn_ref=srctok-700fe41e468e04e4",
+      "final": "https://www.amazon.com/dp/B0FPBL5N6Z?th=1&linkCode=sl2&tag=robsrevues-20&linkId=66fe4b16f955e7937e22038184019738&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-09576a456d816f92&btn_type=ss&btn_ref=srctok-09576a456d816f92",
       "asin": "B0FPBL5N6Z",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.571Z"
+      "checked": "2026-12-25T14:00:21.168Z"
     },
     "https://link.amazon/B0j3451J5": {
-      "final": "https://www.amazon.com/dp/B0815BLNX1?th=1&linkCode=sl2&tag=robsrevues-20&linkId=415057753e965ea53265abbde26ed8bb&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-6a4a3e4cd308e3df&btn_type=ss&btn_ref=srctok-6a4a3e4cd308e3df",
+      "final": "https://www.amazon.com/dp/B0815BLNX1?th=1&linkCode=sl2&tag=robsrevues-20&linkId=415057753e965ea53265abbde26ed8bb&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-0ca9a56d513f3a6f&btn_type=ss&btn_ref=srctok-0ca9a56d513f3a6f",
       "asin": "B0815BLNX1",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.645Z"
+      "checked": "2026-12-25T14:00:21.223Z"
     },
     "https://link.amazon/B0ebZcem4": {
       "final": "https://www.amazon.com/dp/B0815BLNX1?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.1JPNTAI3DQ81D&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.1JPNTAI3DQ81D_1797280126920&ascsubtag=srctok-118173b4f6c2e58e&btn_type=ss&btn_ref=srctok-118173b4f6c2e58e",
@@ -255,32 +255,32 @@
       "checked": "2026-12-21T23:04:52.112Z"
     },
     "https://link.amazon/B06TGYeyA": {
-      "final": "https://www.amazon.com/Indicator-Rechargeable-Monitoring-Refrigerators-Aquariums/dp/B0D6WBTZ9F?psc=1&pd_rd_w=cd3B9&content-id=amzn1.sym.7154b216-2f41-4765-8779-9a282bdc557c&pf_rd_p=7154b216-2f41-4765-8779-9a282bdc557c&pf_rd_r=VM38KPKDHGS3J5AJR3VC&pd_rd_wg=op3tr&pd_rd_r=1628860c-27c3-4059-b944-2eb5d86f20e5&sp_csd=d2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM%3D&linkCode=sl2&tag=robsrevues-20&linkId=5c4b01bce8ac6f47819ef90dd130f79c&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-3f6ac699305dedbe&btn_type=ss&btn_ref=srctok-3f6ac699305dedbe",
+      "final": "https://www.amazon.com/Indicator-Rechargeable-Monitoring-Refrigerators-Aquariums/dp/B0D6WBTZ9F?psc=1&pd_rd_w=cd3B9&content-id=amzn1.sym.7154b216-2f41-4765-8779-9a282bdc557c&pf_rd_p=7154b216-2f41-4765-8779-9a282bdc557c&pf_rd_r=VM38KPKDHGS3J5AJR3VC&pd_rd_wg=op3tr&pd_rd_r=1628860c-27c3-4059-b944-2eb5d86f20e5&sp_csd=d2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM%3D&linkCode=sl2&tag=robsrevues-20&linkId=5c4b01bce8ac6f47819ef90dd130f79c&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-785c998114b2eaea&btn_type=ss&btn_ref=srctok-785c998114b2eaea",
       "asin": "B0D6WBTZ9F",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.714Z"
+      "checked": "2026-12-25T14:00:21.280Z"
     },
     "https://link.amazon/B0ee32uSA": {
-      "final": "https://www.amazon.com/dp/B00939I7EK?ie=UTF8&s=psc&ASIN=B00939I7EK&th=1&linkCode=sl2&tag=robsrevues-20&linkId=7e42aa6370b06f3a91762342bfc18d53&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-0d9d2a48deae8653&btn_type=ss&btn_ref=srctok-0d9d2a48deae8653",
+      "final": "https://www.amazon.com/dp/B00939I7EK?ie=UTF8&s=psc&ASIN=B00939I7EK&th=1&linkCode=sl2&tag=robsrevues-20&linkId=7e42aa6370b06f3a91762342bfc18d53&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-602fa07f7ecc7e71&btn_type=ss&btn_ref=srctok-602fa07f7ecc7e71",
       "asin": "B00939I7EK",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.784Z"
+      "checked": "2026-12-25T14:00:21.333Z"
     },
     "https://link.amazon/B05VLBEFt": {
-      "final": "https://www.amazon.com/dp/B00GJ1N5VA?coliid=II7S7C9XHIQ7Y&colid=3FWTOC3DVYBNA&th=1&linkCode=sl2&tag=robsrevues-20&linkId=9202aa3596d5ed18a6fd9117eafacc24&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-763fbfdf2b061584&btn_type=ss&btn_ref=srctok-763fbfdf2b061584",
+      "final": "https://www.amazon.com/dp/B00GJ1N5VA?coliid=II7S7C9XHIQ7Y&colid=3FWTOC3DVYBNA&th=1&linkCode=sl2&tag=robsrevues-20&linkId=9202aa3596d5ed18a6fd9117eafacc24&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-0f182dc1a69951e5&btn_type=ss&btn_ref=srctok-0f182dc1a69951e5",
       "asin": "B00GJ1N5VA",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.849Z"
+      "checked": "2026-12-25T14:00:21.383Z"
     },
     "https://link.amazon/B0dwZLvh3": {
-      "final": "https://www.amazon.com/YITAHOME-Drooping-Artificial-Christmas-Decoration/dp/B0DCF8ZJGH?pd_rd_w=0RxxZ&content-id=amzn1.sym.0cb10f30-7cd4-4985-9826-58b2c1174c19&pf_rd_p=0cb10f30-7cd4-4985-9826-58b2c1174c19&pf_rd_r=ZGTDS0Y10WVCMWWDC1JY&pd_rd_wg=wXzM5&pd_rd_r=7d5c2935-6140-4959-8c3c-28bf7597b210&pd_rd_i=B0DCF8ZJGH&th=1&linkCode=sl2&tag=robsrevues-20&linkId=ee1324199937b4ede83bd46d46c04285&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-6287c1b0eb81e452&btn_type=ss&btn_ref=srctok-6287c1b0eb81e452",
+      "final": "https://www.amazon.com/YITAHOME-Drooping-Artificial-Christmas-Decoration/dp/B0DCF8ZJGH?pd_rd_w=0RxxZ&content-id=amzn1.sym.0cb10f30-7cd4-4985-9826-58b2c1174c19&pf_rd_p=0cb10f30-7cd4-4985-9826-58b2c1174c19&pf_rd_r=ZGTDS0Y10WVCMWWDC1JY&pd_rd_wg=wXzM5&pd_rd_r=7d5c2935-6140-4959-8c3c-28bf7597b210&pd_rd_i=B0DCF8ZJGH&th=1&linkCode=sl2&tag=robsrevues-20&linkId=ee1324199937b4ede83bd46d46c04285&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-4d446fa0ee2a9810&btn_type=ss&btn_ref=srctok-4d446fa0ee2a9810",
       "asin": "B0DCF8ZJGH",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.919Z"
+      "checked": "2026-12-25T14:00:21.441Z"
     },
     "https://link.amazon/B0cKa9Pwe": {
       "final": "https://www.amazon.com/dp/B0FQHXSXDV?ref=t_ac_view_request_product_image&campaignId=amzn1.campaign.1I1D190ACPURM&linkCode=tr1&tag=robertarmst0e-20&linkId=amzn1.campaign.1I1D190ACPURM_1797280093597&ascsubtag=srctok-28221ff9338eaf7c&btn_type=ss&btn_ref=srctok-28221ff9338eaf7c",
@@ -290,18 +290,18 @@
       "checked": "2026-12-21T23:04:52.411Z"
     },
     "https://link.amazon/B05sY6NDi": {
-      "final": "https://www.amazon.com/dp/B0FQHXSXDV?th=1&linkCode=sl2&tag=robsrevues-20&linkId=222726fba2313967fb7dd3acab808229&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-6252b188388f1903&btn_type=ss&btn_ref=srctok-6252b188388f1903",
+      "final": "https://www.amazon.com/dp/B0FQHXSXDV?th=1&linkCode=sl2&tag=robsrevues-20&linkId=222726fba2313967fb7dd3acab808229&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-187589ecae07db13&btn_type=ss&btn_ref=srctok-187589ecae07db13",
       "asin": "B0FQHXSXDV",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:20.983Z"
+      "checked": "2026-12-25T14:00:21.500Z"
     },
     "https://link.amazon/B00Z1pcRZ": {
-      "final": "https://www.amazon.com/Rough-Country-Roll-Up-Cover-15-23/dp/B0C9N43QXZ?af=eyJ2ZWhpY2xlTmFtZSI6IjIwMjIgRm9yZCBGLTE1MCBMaWdodG5pbmciLCJ2ZWhpY2xlIjoiMjAyMi01NC0yOTM3Ny02OTYtODctNTMtNi02LTI2ODI3LTQyODUtMS0xLTM2NTEtNTMtIn0%3D&content-id=amzn1.sym.94dca4a3-9a70-41ce-8d29-d35aec04934d%3Aamzn1.sym.94dca4a3-9a70-41ce-8d29-d35aec04934d%3Aamzn1.automotive.PartFinder.VEHICLE_FILTER.all_product_search&crid=1MTU650C7CH6K&dib=eyJ2IjoiMSJ9.xzlO8vYCJCCKOh9PJjharciFohXom-5BzlQO5ocIFGxexSTXU8WFCNfF98NauKx0Es6JVt0pqJJMpYBC1fwY1bTo3pmPQZYREpqmmLOAHNeqKvJmfRNCrvnnwIhLD52Q-mEIqmeWxXUnNXFMSjMQjTX1ZNU0xf-tLG2H5OnUN96yR48GFdR4RN1Z-BTBzvCz1Uyog7I4bZ-Kat87_GgXCxUbqF0_EHer7wTLmJHBxu2hiZQu6jPQY8FLF5qYfQa21iL05arFZ2v0gcoswipd68aMePTvVA3bQu5wYEkgSmw._gSqly0h59qjPbAgjgyVBqfyRA9_ImSdsNSgnWiwRBo&dib_tag=se&keywords=rough%2Bcountry%2Btonneau%2Bcover&pd_rd_r=1a312324-d963-42f1-912a-e50c74315505&pd_rd_w=qM1Ya&pd_rd_wg=Aeiw5&pid=RDIsG5q&qid=1794341645&sprefix=rough%2Bcou%2Caps%2C200&sr=1-8&vehicle=2022-54-29377-696-87-53-6-6-26827-4285-1-1-3651-53-&vehicleName=2022%2BFord%2BF-150%2BLightning&th=1&linkCode=sl2&tag=robsrevues-20&linkId=d348b146bc1237fa8c7142b58777f869&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-259f71d6d63d4a60&btn_type=ss&btn_ref=srctok-259f71d6d63d4a60",
+      "final": "https://www.amazon.com/Rough-Country-Roll-Up-Cover-15-23/dp/B0C9N43QXZ?af=eyJ2ZWhpY2xlTmFtZSI6IjIwMjIgRm9yZCBGLTE1MCBMaWdodG5pbmciLCJ2ZWhpY2xlIjoiMjAyMi01NC0yOTM3Ny02OTYtODctNTMtNi02LTI2ODI3LTQyODUtMS0xLTM2NTEtNTMtIn0%3D&content-id=amzn1.sym.94dca4a3-9a70-41ce-8d29-d35aec04934d%3Aamzn1.sym.94dca4a3-9a70-41ce-8d29-d35aec04934d%3Aamzn1.automotive.PartFinder.VEHICLE_FILTER.all_product_search&crid=1MTU650C7CH6K&dib=eyJ2IjoiMSJ9.xzlO8vYCJCCKOh9PJjharciFohXom-5BzlQO5ocIFGxexSTXU8WFCNfF98NauKx0Es6JVt0pqJJMpYBC1fwY1bTo3pmPQZYREpqmmLOAHNeqKvJmfRNCrvnnwIhLD52Q-mEIqmeWxXUnNXFMSjMQjTX1ZNU0xf-tLG2H5OnUN96yR48GFdR4RN1Z-BTBzvCz1Uyog7I4bZ-Kat87_GgXCxUbqF0_EHer7wTLmJHBxu2hiZQu6jPQY8FLF5qYfQa21iL05arFZ2v0gcoswipd68aMePTvVA3bQu5wYEkgSmw._gSqly0h59qjPbAgjgyVBqfyRA9_ImSdsNSgnWiwRBo&dib_tag=se&keywords=rough%2Bcountry%2Btonneau%2Bcover&pd_rd_r=1a312324-d963-42f1-912a-e50c74315505&pd_rd_w=qM1Ya&pd_rd_wg=Aeiw5&pid=RDIsG5q&qid=1794341645&sprefix=rough%2Bcou%2Caps%2C200&sr=1-8&vehicle=2022-54-29377-696-87-53-6-6-26827-4285-1-1-3651-53-&vehicleName=2022%2BFord%2BF-150%2BLightning&th=1&linkCode=sl2&tag=robsrevues-20&linkId=d348b146bc1237fa8c7142b58777f869&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-131f838309bcfdbe&btn_type=ss&btn_ref=srctok-131f838309bcfdbe",
       "asin": "B0C9N43QXZ",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:21.058Z"
+      "checked": "2026-12-25T14:00:21.556Z"
     },
     "https://link.amazon/B05vXjOKO": {
       "final": "https://www.amazon.com/dp/B0CQ71ZTZV?pf_rd_r=M6FZA8Y9VDKJ10BM2NPX&pf_rd_m=ATVPDKIKX0DER&pf_rd_t=liveDestination&pf_rd_i=video&ascsubtag=ShoppableMediaService%3A698ef91a74744350ac90799838a7d470&asc_contentid=amzn1.vse.video.0df266677be54be48fdff1082b0557d8&pd_rd_i=B0CQ71ZTZV&th=1&gaOptInStatus=true&gaOptInStatus=true&btn_type=ss&btn_ref=srctok-0ed86636d67ab20c&linkCode=sl2&tag=robsrevues-20&linkId=bef6c0e1b71b19b5b9b8ade4be5e2d9d&language=en_US&ref_=as_li_ss_tl",
@@ -332,32 +332,32 @@
       "checked": "2026-12-21T05:48:25.458Z"
     },
     "https://link.amazon/B0b20xzsj": {
-      "final": "https://www.amazon.com/dp/B000XRQUSQ?th=1&gaOptInStatus=true&gaOptInStatus=true&linkCode=sl2&tag=robsrevues-20&linkId=e40f3ecf8e3d66b7f98f2bb8fd19596c&language=en_US&ref_=as_li_ss_tl&ascsubtag=srctok-6ecf677ade440b2c&btn_type=ss&btn_ref=srctok-6ecf677ade440b2c",
+      "final": "https://www.amazon.com/dp/B000XRQUSQ?th=1&gaOptInStatus=true&gaOptInStatus=true&linkCode=sl2&tag=robsrevues-20&linkId=e40f3ecf8e3d66b7f98f2bb8fd19596c&language=en_US&ref_=as_li_ss_tl&ascsubtag=srctok-7e56ccd8f41ab856&btn_type=ss&btn_ref=srctok-7e56ccd8f41ab856",
       "asin": "B000XRQUSQ",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:21.128Z"
+      "checked": "2026-12-25T14:00:21.613Z"
     },
     "https://amzn.to/4z67yG1": {
       "final": "https://www.amazon.com/dp/B0C9N43QXZ?plpRedirect=mhFallback&th=1&linkCode=sl2&tag=robsrevues-20&linkId=aa84ae5dbe432a98b42605b6167b3311&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "asin": "B0C9N43QXZ",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:21.239Z"
+      "checked": "2026-12-25T14:00:21.643Z"
     },
     "https://amzn.to/4jZh74u": {
       "final": "https://www.amazon.com/Fender-FCT-2-Professional-Clip-On-Tuner/dp/B074KGZ9Z7?crid=1H5H5NB66441H&dib=eyJ2IjoiMSJ9.B0WJNfjSLo9eCuRDO17hpbKQe8aIbBmPEobgti_ptEcDvHpa7tiRY3xlq2m89FWEmIa3D8w4BD48yEEQNRV8_93AXPpYnainoNrxXuSDP8ZQK89CdF1KcqowKTU7bUEW5Ncr0zjZYo27snuPtvVynK1I9ZhjONltDYXKxvBsCxyvcxuhICWwlkWMNpTW1Wl1hdFwlObdY9-raLfkjV9g2GRG2ap4Tuf9j9ZxTCokga_boGYMIqT2ysmpgPlKyMUj9pjG-ZCK77EDEvJC6kEI-7OJN4gnIkYq86n9sUpQu2A.Oo0JCxqXXDFay9KBriTB9K4egwL6uv__5XvV2FXT9_U&dib_tag=se&keywords=fender%2Btuner&qid=1791873465&sprefix=fender%2Btuner,aps,190&sr=8-7&th=1&linkCode=sl2&tag=robsrevues-20&linkId=860765512770c52103544ec7ab68ab81&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "asin": "B074KGZ9Z7",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:21.294Z"
+      "checked": "2026-12-25T14:00:21.677Z"
     },
     "https://amzn.to/47hOsQN": {
       "final": "https://www.amazon.com/Shure-SM58-LC-Cardioid-Dynamic-Microphone/dp/B000CZ0R42?crid=3SSB9EOB5E5GN&dib=eyJ2IjoiMSJ9.bxGkzg-aDT_xymmZKk48sSpS3sBebooLeHcU0GXCxuVL5GuKAAOKDkt47qbiFYr2JwcXolBDTQrd_M1fQFowQ0T9bUJ1AW04z0oJBTZhuDpC7PlYkr26uMV5XcwYY7SVpRadusgIbmvpW98T1DsvgnIPsFKi2dD8Z-aCnTpukr7wEG5ykCBtgjVH7ICS4TagxxlNXBg8ZF0DeDF1z7Li2eW-tYEE89d_ypYVQ3OriuSxjmh-SogElXHWirAbDg_kXxJ7DKZGizzuxifdPP3ePMoNKMjEW8cPlR3gTD_bWQc.8pmYnVXnBexpe4h2cJ5MyUX5vwFTzkmQfVWBr7rm6ig&dib_tag=se&keywords=shure%2Bsm58&qid=1791873796&sprefix=shure,aps,178&sr=8-1&th=1&linkCode=sl2&tag=robsrevues-20&linkId=498588c5fa28708df07c92769ed184d4&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
       "asin": "B000CZ0R42",
       "tag": "robsrevues-20",
       "ok": false,
-      "checked": "2026-12-18T08:23:21.320Z"
+      "checked": "2026-12-25T14:00:21.695Z"
     },
     "https://link.amazon/B0cNvThMV": {
       "final": "https://www.amazon.com/dp/B0CKKPB8QG?asc_item-id=amzn1.vse.video.068eaa4d125e4349b58a9c50b949733b&th=1&linkCode=sl2&tag=robertarmst0e-20&linkId=18e1e0fe25c6b3745443a0bcd3087aac&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-5d4ede7b20856952&btn_type=ss&btn_ref=srctok-5d4ede7b20856952",
