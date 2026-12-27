@@ -621,13 +621,14 @@ function buyBox(r) {
 }
 
 // ---------- other products seen in the video ----------
-// writeups.json "extraLinks" or overrides.json reviews[slug].alsoInVideo: [{ "label": "Delta faucet", "url": "<tagged Amazon link>" }].
+// writeups.json "extraLinks" or overrides.json reviews[slug].alsoInVideo: [{ "label": "Delta faucet", "url": "<tagged Amazon link>", "img": "/products/also/<file>.jpg" }].
+// img is optional and must be a frame from Rob's own video (never an Amazon image), approved by Rob.
 // Shown right under the main Amazon button. Links go through affiliate(), so a wrong or missing tag is fixed.
 const alsoLinks = (r) => [...(writeups[r.slug]?.extraLinks || []), ...(overrides.reviews?.[r.slug]?.alsoInVideo || [])].filter((l) => l?.url && l?.label);
 function alsoHtml(r) {
   const list = alsoLinks(r);
   if (!list.length) return '';
-  return `<div class="also"><p class="also__h">Also in this video</p><ul class="also__list">${list.map((l) => `<li><a href="${esc(affiliate(l.url))}" rel="sponsored nofollow noopener" target="_blank">${esc(l.label)}${icon.out}</a></li>`).join('')}</ul></div>`;
+  return `<div class="also"><p class="also__h">Also in this video</p><ul class="also__list">${list.map((l) => `<li><a class="${l.img ? 'also__item also__item--img' : 'also__item'}" href="${esc(affiliate(l.url))}" rel="sponsored nofollow noopener" target="_blank">${l.img ? `<img src="${esc(l.img)}" alt="" width="56" height="56" loading="lazy" decoding="async">` : ''}<span class="also__txt"><span class="also__name">${esc(l.label)}</span><span class="also__cta">See on Amazon${icon.out}</span></span></a></li>`).join('')}</ul></div>`;
 }
 
 // ---------- storefront row ----------
