@@ -356,7 +356,14 @@
       "product": "Briidea Freezer Power Outage Alarm"
     },
     "mippko-gooseneck-mic-attachment-2-year-review": {
-      "product": "Mippko Gooseneck Mic Attachment"
+      "product": "Mippko Gooseneck Mic Attachment",
+      "alsoInVideo": [
+        {
+          "label": "Shure SM58 microphone",
+          "url": "https://www.amazon.com/dp/B000CZ0R42?tag=robertarmst0e-20",
+          "img": "/products/also/shure-sm58.jpg"
+        }
+      ]
     },
     "tmiulu-air-fryer-liners-review-do-they-work-in-my-oven": {
       "product": "Tmiulu Air Fryer Parchment Liners"
@@ -384,6 +391,15 @@
     },
     "chivalz-air-purifier-2-pack-review-how-quiet-is-sleep-mode": {
       "product": "CHIVALZ Air Purifier 2-Pack"
+    },
+    "goo-gone-oven-grill-cleaner-review-crusty-kamado-grates-in-1": {
+      "alsoInVideo": [
+        {
+          "label": "Lasko floor fan",
+          "url": "https://www.amazon.com/dp/B078TZ1WGT?tag=robertarmst0e-20",
+          "img": "/products/also/lasko-fan.jpg"
+        }
+      ]
     }
   },
   "redirects": {
