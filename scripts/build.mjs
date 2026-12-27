@@ -238,7 +238,7 @@ const reviews = groups.map((g) => {
     platform: x.platform, kind: hasPair && x.platform === 'youtube' ? (isLongYt(x) ? 'full' : 'short') : null, url: x.url, embedUrl: x.embedUrl, vertical: x.vertical !== false,
     views: x.stats.views ?? 0, likes: x.stats.likes, comments: x.stats.comments, shares: x.stats.shares,
     week: weekGain(x.key, x, 1), weekLikes: weekGain(x.key, x, 2), weekComments: weekGain(x.key, x, 3),
-    publishedAt: x.publishedAt, durationSec: x.durationSec, title: x.title, thumb: x.thumb, thumbVertical: x.thumbVertical,
+    publishedAt: x.publishedAt, durationSec: x.durationSec, title: x.title, thumb: x.thumb, thumbVertical: x.thumbVertical, thumbWide: x.thumbWide,
   }));
   const weekVals = platforms.map((x) => x.week).filter((x) => x != null);
   const tt = g.posts.find((x) => x.platform === 'tiktok' && x.thumb);
@@ -649,7 +649,8 @@ function relatedReviews(r) {
   return [...grp, ...dept].slice(0, 4);
 }
 const relName = (x) => x.product || writeups[x.slug]?.seoTitle || x.title;
-const relThumb = (x) => x.platforms.find((v) => v.thumbWide)?.thumbWide || x.thumbFallback || x.thumb;
+// 16:9 cards use the full-length video's own thumbnail when the review has one (a Short's thumbnail is a vertical frame).
+const relThumb = (x) => x.platforms.find((v) => v.platform === 'youtube' && !v.thumbVertical && v.thumbWide)?.thumbWide || x.thumbFallback || x.thumb;
 function relatedHtml(r) {
   const list = relatedReviews(r);
   if (!list.length) return '';
