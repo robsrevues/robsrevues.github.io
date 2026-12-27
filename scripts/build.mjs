@@ -620,6 +620,16 @@ function buyBox(r) {
 </div>`;
 }
 
+// ---------- other products seen in the video ----------
+// writeups.json "extraLinks" or overrides.json reviews[slug].alsoInVideo: [{ "label": "Delta faucet", "url": "<tagged Amazon link>" }].
+// Shown right under the main Amazon button. Links go through affiliate(), so a wrong or missing tag is fixed.
+const alsoLinks = (r) => [...(writeups[r.slug]?.extraLinks || []), ...(overrides.reviews?.[r.slug]?.alsoInVideo || [])].filter((l) => l?.url && l?.label);
+function alsoHtml(r) {
+  const list = alsoLinks(r);
+  if (!list.length) return '';
+  return `<div class="also"><p class="also__h">Also in this video</p><ul class="also__list">${list.map((l) => `<li><a href="${esc(affiliate(l.url))}" rel="sponsored nofollow noopener" target="_blank">${esc(l.label)}${icon.out}</a></li>`).join('')}</ul></div>`;
+}
+
 // ---------- storefront row ----------
 function storefrontRow(id) {
   if (!storefront.length) return '';
@@ -646,7 +656,9 @@ function relatedReviews(r) {
   const pool = indexable().filter((x) => x.slug !== r.slug);
   const grp = (relatedGroups.find((g) => g.includes(r.slug)) || []).map((s) => pool.find((x) => x.slug === s)).filter(Boolean);
   const dept = pool.filter((x) => catOf(x.slug) === catOf(r.slug) && !grp.includes(x)).sort((a, b) => b.views - a.views);
-  return [...grp, ...dept].slice(0, 4);
+  // Small departments: fill the row to 4 with the most-watched reviews from other departments.
+  const rest = pool.filter((x) => !grp.includes(x) && !dept.includes(x)).sort((a, b) => b.views - a.views);
+  return [...grp, ...dept, ...rest].slice(0, 4);
 }
 const relName = (x) => x.product || writeups[x.slug]?.seoTitle || x.title;
 // 16:9 cards use the full-length video's own thumbnail when the review has one (a Short's thumbnail is a vertical frame).
@@ -692,7 +704,6 @@ function galleryHtml(r) {
 }
 function writeupHtml(r, w) {
   const li = (a) => a.map((x) => `<li>${esc(x)}</li>`).join('');
-  const links = (w.extraLinks || []).map((l) => `<a href="${esc(affiliate(l.url))}" rel="sponsored nofollow noopener" target="_blank">${esc(l.label)}</a>`).join(' · ');
   return `<section class="writeup" aria-labelledby="w-short">
   <h2 id="w-short">The short version</h2>
   <p class="writeup__verdict">${esc(w.verdict)}</p>
@@ -703,7 +714,7 @@ function writeupHtml(r, w) {
   ${w.knowBefore?.length ? `<h2>Good to know before you buy</h2><ul>${li(w.knowBefore)}</ul>` : ''}
   ${w.forWho ? `<h2>Who it's for</h2><p>${esc(w.forWho)}</p>` : ''}
   ${galleryHtml(r)}
-  ${r.productUrl ? `<p class="writeup__cta"><a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See it on Amazon${icon.out}</a>${links ? `<span class="writeup__more">Also mentioned: ${links}</span>` : ''}</p><p class="rr-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>` : ''}
+  ${r.productUrl ? `<p class="writeup__cta"><a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See it on Amazon${icon.out}</a></p><p class="rr-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>` : ''}
   <aside class="writeup__author"><img src="/rob.jpg" alt="" width="56" height="56" loading="lazy"><p><strong>Rob Armstrong</strong> reviews stuff we actually use at home, on camera, as a dad and an endless hobbyist. Everything on this page comes from using it ourselves. <a href="/#about">More about me</a></p></aside>
 </section>`;
 }
@@ -730,6 +741,7 @@ function reviewPage(r) {
       ${statsTable(r)}
       ${buyBox(r)}
       ${(r.productUrl || r.retailers.length) && !productImg(r) ? `<div style="display:flex;flex-direction:column;gap:8px;max-width:360px">${r.productUrl ? `<a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See on Amazon${icon.out}</a>` : ''}${r.retailers.map((x, i) => `<a class="rr-btn ${!r.productUrl && i === 0 ? 'rr-btn--primary' : 'rr-btn--secondary'}" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}<p class="rr-disclosure" style="margin:0">Affiliate link${r.retailers.length + (r.productUrl ? 1 : 0) > 1 ? 's' : ''}. I may earn a commission.</p></div>` : ''}
+      ${alsoHtml(r)}
       ${desc && !w ? `<div class="page__desc">${descHtml(desc)}</div>` : ''}
       <div class="row">${r.platforms.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind === 'full' ? (r.platforms.filter((y) => y.kind === 'full').length > 1 ? `Watch: ${esc(btnTitle(x.title))}` : 'Watch full review') : `Watch on ${pname(x.platform)}${x.kind === 'short' ? ' Short' : ''}`}</a>`).join('')}</div>
       ${cfg.contactEmail && r.tab === 'reviews' ? `<p class="video-pitch"><strong>Brands &amp; businesses:</strong> want a video like this for your product? <a href="${esc(videoMail(r.title))}">Work with me</a></p>` : ''}

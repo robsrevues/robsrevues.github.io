@@ -355,6 +355,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .buybox__cta{ display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 32px; padding: 0 12px; border-radius: 6px; background: var(--ink); color: var(--paper); font: 600 14px/1 var(--font-sans); }
 .buybox__cta svg{ width: 14px; height: 14px; }
 .buybox-wrap .rr-disclosure{ margin: 0; }
+.also{ max-width: 420px; margin-top: 12px; }
+.also__h{ margin: 0 0 6px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+.also__list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.also__list a{ display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface); font: 600 14px/1.2 var(--font-sans); text-decoration: none; color: var(--ink); }
+.also__list a:hover{ text-decoration: underline; }
+.also__list svg{ width: 14px; height: 14px; }
 @media (prefers-reduced-motion: reduce){ .buybox{ transition: none; } }
 
 /* ---------- storefront-only videos row ---------- */
