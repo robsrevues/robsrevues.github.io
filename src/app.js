@@ -51,16 +51,49 @@
   }
   document.querySelectorAll('.player').forEach(wirePlayer);
 
-  // Brand pitch video: clean poster with one big "Watch" button; native controls once it plays.
+  // Brand pitch video: plays muted on a loop (captions on) as soon as it's on screen.
+  // The "Watch my UGC reel" button fades out quickly, unmutes and restarts it with controls.
+  // No autoplay for reduced-motion or data-saver visitors: they get the poster and the button.
   const pv = document.getElementById('pitch-video');
   const pb = document.querySelector('.pitch__play');
   if (pv && pb) {
     pv.removeAttribute('controls');
     pb.hidden = false;
-    const start = () => { pb.hidden = true; pv.setAttribute('controls', ''); pv.play().catch(() => {}); pv.focus(); };
+    let started = false;
+    const hidePb = () => {
+      if (pb.hidden || pb.classList.contains('is-fading')) return;
+      pb.classList.add('is-fading');
+      setTimeout(() => { pb.hidden = true; pb.classList.remove('is-fading'); }, 200);
+    };
+    const start = () => {
+      if (started) return;
+      started = true;
+      hidePb();
+      pv.loop = false;
+      pv.muted = false;
+      pv.setAttribute('controls', '');
+      try { pv.currentTime = 0; } catch (e) {}
+      pv.play().catch(() => {});
+      pv.focus();
+    };
     pb.addEventListener('click', start);
-    pv.addEventListener('click', () => { if (!pv.hasAttribute('controls')) start(); });
-    pv.addEventListener('play', () => { pb.hidden = true; pv.setAttribute('controls', ''); });
+    pv.addEventListener('click', () => { if (!started) start(); });
+    pv.addEventListener('volumechange', () => { if (!pv.muted && !started) start(); });
+    const calm = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+    if (!calm) {
+      pv.muted = true;
+      pv.loop = true;
+      pv.setAttribute('muted', '');
+      pv.preload = 'auto';
+      const go = () => { if (!started) pv.play().catch(() => {}); };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+          if (started) return io.disconnect();
+          if (e.isIntersecting) go(); else pv.pause();
+        }), { threshold: 0.25 });
+        io.observe(pv);
+      } else go();
+    }
   }
 
   const dataEl = document.getElementById('rr-data');

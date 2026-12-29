@@ -152,6 +152,9 @@ a { color: inherit; }
 .pitch__play { white-space: nowrap; position: absolute; left: 4.5%; bottom: 9%; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 14px; border: 0; border-radius: var(--radius-pill); background: #ffd23f; color: #15171a; font: 700 15px/20px var(--font-sans); cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,.35); }
 .pitch__play svg { width: 18px; height: 18px; }
 .pitch__play:hover { background: #ffe07a; }
+.pitch__play { transition: opacity .2s ease-out; }
+.pitch__play.is-fading { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pitch__play { transition: none; } }
 .pitch__play:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 @media (max-width: 520px) { .pitch__play { left: 50%; bottom: 7%; transform: translateX(-50%); padding: 0 16px 0 12px; font-size: 14px; min-height: 44px; } }
 .pitch video::cue { font: 500 1em/1.3 var(--font-sans); background: rgba(0,0,0,.8); color: #ffffff; }
