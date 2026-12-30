@@ -154,6 +154,7 @@ a { color: inherit; }
 .pitch__play:hover { background: #ffe07a; }
 .pitch__play { transition: opacity .2s ease-out; }
 .pitch__play.is-fading { opacity: 0; pointer-events: none; }
+.pitch__play[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .pitch__play { transition: none; } }
 .pitch__play:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 @media (max-width: 520px) { .pitch__play { left: 50%; bottom: 7%; transform: translateX(-50%); padding: 0 16px 0 12px; font-size: 14px; min-height: 44px; } }
