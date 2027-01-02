@@ -1,17 +1,72 @@
 {
   "_help": "Amazon-style departments for the reviews section. 'order' sets the section order on /reviews/. Assign each review slug to one category id. Unassigned reviews land in 'more'.",
   "categories": [
-    { "id": "home-kitchen", "name": "Home & Kitchen", "intro": "Kitchen gadgets, cleaning, holiday and everyday stuff we use around the house." },
-    { "id": "tools-home-improvement", "name": "Tools & Home Improvement", "intro": "Fixes and upgrades around the house: filters, alarms, tape and the like." },
-    { "id": "electronics", "name": "Electronics", "intro": "Chargers, cables and computer gear from my desk." },
-    { "id": "automotive", "name": "Automotive", "intro": "Gear for our Ford F-150 Lightning, from home charging to the truck bed." },
-    { "id": "musical-instruments", "name": "Musical Instruments", "intro": "Mics, tuners and studio gear I actually play and record with." },
-    { "id": "office-products", "name": "Office Products", "intro": "Desk and home-office gear." },
-    { "id": "sports-outdoors", "name": "Sports & Outdoors", "intro": "Games and gear for the family." },
-    { "id": "pet-supplies", "name": "Pet Supplies", "intro": "Gear for our dog." },
-    { "id": "health-household", "name": "Health & Household", "intro": "Sleep and wellness gear for the house." },
-    { "id": "books", "name": "Books", "intro": "Books I've read and reviewed." },
-    { "id": "more", "name": "More reviews", "intro": "" }
+    {
+      "id": "home-kitchen",
+      "name": "Home & Kitchen",
+      "intro": "Kitchen gadgets, cleaning, holiday and everyday stuff we use around the house.",
+      "heading": "Kitchen and home products I actually use"
+    },
+    {
+      "id": "tools-home-improvement",
+      "name": "Tools & Home Improvement",
+      "intro": "Fixes and upgrades around the house: filters, alarms, tape and the like.",
+      "heading": "Tools and home fixes I actually use"
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics",
+      "intro": "Chargers, cables and computer gear from my desk.",
+      "heading": "Electronics I actually use"
+    },
+    {
+      "id": "automotive",
+      "name": "Automotive",
+      "intro": "Gear for our Ford F-150 Lightning, from home charging to the truck bed.",
+      "heading": "Truck and EV gear I actually use"
+    },
+    {
+      "id": "musical-instruments",
+      "name": "Musical Instruments",
+      "intro": "Mics, tuners and studio gear I actually play and record with.",
+      "heading": "Music gear I actually use"
+    },
+    {
+      "id": "office-products",
+      "name": "Office Products",
+      "intro": "Desk and home-office gear.",
+      "heading": "Office gear I actually use"
+    },
+    {
+      "id": "sports-outdoors",
+      "name": "Sports & Outdoors",
+      "intro": "Games and gear for the family.",
+      "heading": "Outdoor and family gear I actually use"
+    },
+    {
+      "id": "pet-supplies",
+      "name": "Pet Supplies",
+      "intro": "Gear for our dog.",
+      "heading": "Pet gear I actually use"
+    },
+    {
+      "id": "health-household",
+      "name": "Health & Household",
+      "intro": "Sleep and wellness gear for the house.",
+      "heading": "Health and household products I actually use"
+    },
+    {
+      "id": "books",
+      "name": "Books",
+      "intro": "Books I've read and reviewed.",
+      "heading": "Books I've read and reviewed"
+    },
+    {
+      "id": "more",
+      "name": "More reviews",
+      "intro": "",
+      "heading": "More products I've reviewed"
+    }
   ],
   "assign": {
     "chivalz-air-purifier-2-pack-review-how-quiet-is-sleep-mode": "home-kitchen",

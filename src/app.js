@@ -96,6 +96,15 @@
     }
   }
 
+  // Phones: pinned See on Amazon bar, hidden while the page's own buy button is on screen.
+  const bar = document.getElementById('buybar');
+  const own = document.querySelector('.buybox-wrap, .buy-plain');
+  if (bar && matchMedia('(max-width: 719px)').matches) {
+    if (own && 'IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach((e) => { bar.hidden = e.isIntersecting || e.boundingClientRect.top > 0; })).observe(own);
+    } else bar.hidden = false;
+  }
+
   const dataEl = document.getElementById('rr-data');
   if (!dataEl) return;
   const D = JSON.parse(dataEl.textContent);

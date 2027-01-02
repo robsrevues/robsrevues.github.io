@@ -292,7 +292,7 @@ const totals = {
 const updatedLabel = meta.updated ? new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(meta.updated)) + ' CT' : null;
 
 // ---------- shared chrome ----------
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">';
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">';
 const enabledPlatforms = PLATFORM_ORDER.filter((k) => cfg.platforms[k].enabled);
 const follower = (k) => { const c = channels[k]; return c?.followers != null ? `${compact(c.followers)} ${c.followerLabel || 'followers'}` : cfg.platforms[k].handle; };
 
@@ -322,8 +322,8 @@ function header(home) {
   return `<header class="site-header"><div class="wrap">
   <a class="brand" href="/" aria-label="${esc(cfg.name)} home"><img class="brand__photo" src="/rob.jpg" alt="" width="48" height="48"><span class="rr-wordmark">Rob's <span class="rr-mark">Revues</span></span></a>
   <nav aria-label="Site">
-    <a class="rr-btn rr-btn--ghost rr-btn--sm nav-reviews" href="/reviews/">Reviews</a>
-    <a class="rr-btn rr-btn--ghost rr-btn--sm nav-about" href="${h}#about">About</a>
+    <a class="rr-btn rr-btn--primary rr-btn--sm nav-shop" href="/reviews/">Shop my picks</a>
+    <a class="rr-btn rr-btn--ghost rr-btn--sm nav-reviews" href="${h}#reviews">Reviews</a>
     ${cfg.contactEmail ? `<a class="rr-btn rr-btn--ghost rr-btn--sm work-btn" href="${h}#work-with-me">Work with me</a>` : ''}
     <button class="rr-btn rr-btn--ghost rr-btn--sm theme-btn" type="button" aria-label="Switch to light mode" title="Switch theme"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button>
     ${enabledPlatforms.map((k) => `<a class="rr-btn rr-btn--secondary rr-btn--sm platform-btn" href="${esc(cfg.platforms[k].url)}" rel="me noopener" target="_blank"><span class="rr-dot rr-dot--${k}"></span>${pname(k)}</a>`).join('\n    ')}
@@ -384,7 +384,8 @@ ${body}
 
 // ---------- home ----------
 function card(r, i) {
-  const q = [r.title, r.product, r.description.slice(0, 300)].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, ' ');
+  const wq = writeups[r.slug] || {};
+  const q = [r.title, r.product, r.description.slice(0, 300), wq.verdict, wq.usage, wq.forWho, (wq.likes || []).join(' '), catOf(r.slug).name].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, ' ');
   const load = i < 4 ? 'fetchpriority="high"' : 'loading="lazy"';
   const img = !r.thumb
     ? `<span class="rr-thumb__art" style="background:${r.tint}">${esc(r.art)}</span>`
@@ -440,7 +441,29 @@ function featuredHtml() {
   </article>`;
   }).join('')}</div></div>
   <script>(()=>{const g=document.getElementById('feat-grid');if(!g)return;const bs=[...document.querySelectorAll('.feat__btn')];const step=()=>{const c=g.firstElementChild;return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(g).columnGap||20):g.clientWidth};const upd=()=>{if(bs.length){bs[0].disabled=g.scrollLeft<4;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;}};bs.forEach(b=>b.addEventListener('click',()=>g.scrollBy({left:step()*Number(b.dataset.dir),behavior:'smooth'})));g.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();</script>
-  <p class="feat__depts"><a class="hub__all" href="/reviews/">All ${total} reviews</a> · Browse by department: ${byCat().map((c) => `<a href="/reviews/${c.id}/">${esc(c.name)}</a> (${c.list.length})`).join(', ')}.</p>
+</div></section>`;
+}
+
+// ---------- home: Shop my picks band ----------
+// Search goes to the reviews hub (/reviews/?q=); chips are searches that match real reviews; tiles are the departments.
+const NEEDS = [['For the kitchen', 'kitchen'], ['For the truck and EV', 'truck'], ['Hunting', 'hunting'], ['Kids', 'kids'], ['Christmas', 'christmas'], ['Gifts', 'gift']];
+const catPhoto = (c) => { for (const r of c.list) { const g = gallery[r.slug]?.[0]; if (g) return { src: g.src, alt: g.alt || '' }; } return null; };
+function shopHtml() {
+  const groups = byCat().filter((c) => c.id !== 'more');
+  const n = indexable().length;
+  return `<section class="shop" id="shop" aria-labelledby="shop-title"><div class="wrap">
+  <div class="shop__head">
+    <span class="rr-label">Shopping for something?</span>
+    <h2 id="shop-title"><span class="rr-mark">Shop</span> my picks</h2>
+    <p class="shop__lede">Every product here is one we use in our house, filmed on camera. Search by what you need or browse by category.</p>
+  </div>
+  <form class="shop__search" action="/reviews/" method="get" role="search">
+    <label class="rr-field search" for="shop-q">${icon.search}<span class="sr-only">Search my picks</span><input id="shop-q" name="q" type="search" placeholder="Try &quot;dog&quot;, &quot;truck&quot; or &quot;taco night&quot;" autocomplete="off"></label>
+    <button class="rr-btn rr-btn--primary" type="submit">Search ${n} products</button>
+  </form>
+  <ul class="shop__needs" aria-label="Shop by need">${NEEDS.map(([label, q]) => `<li><a href="/reviews/?q=${encodeURIComponent(q)}">${esc(label)}</a></li>`).join('')}</ul>
+  <ul class="shop__cats">${groups.map((c) => { const ph = catPhoto(c); return `<li><a class="shop__cat" href="/reviews/${c.id}/">${ph ? `<img src="${esc(ph.src)}" alt="" width="480" height="320" loading="lazy" decoding="async">` : `<span class="shop__cat-art">${esc(c.name)}</span>`}<span class="shop__cat-name">${esc(c.name)}<small>${c.list.length}</small></span></a></li>`; }).join('')}</ul>
+  <p class="rr-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
 </div></section>`;
 }
 
@@ -455,24 +478,17 @@ function homeBody({ embeds }) {
 <main>
 <section class="hero" id="top"><div class="wrap">
   <div class="hero__main">
-    <span class="rr-label">${esc(cfg.eyebrow)}</span>
-    <h1>Rob's <span class="rr-mark">Revues</span></h1>
-    <p class="hero__lede">${esc(cfg.lede)}</p>
-    <div class="hero__platforms">
-      ${enabledPlatforms.map((k) => `<a class="rr-platform" href="${esc(cfg.platforms[k].url)}" rel="me noopener" target="_blank"><span class="rr-dot rr-dot--${k}"></span><span style="min-width:0"><span class="rr-platform__name">${pname(k)}</span><span class="rr-platform__meta">${esc(follower(k))}</span></span></a>`).join('\n      ')}
-    </div>
-${pitchCta()}
+    <span class="rr-label">${esc(cfg.name)} · UGC creator and product reviewer</span>
+    <h1>UGC Content Creator, shot in a real, lived-in home</h1>
+    <p class="hero__lede">I make UGC for brands: reviews, demos, unboxings and ads, shot in 4K.</p>
+    <div class="hero__cta">${cfg.contactEmail ? `<a class="rr-btn rr-btn--primary" href="${esc(mail)}">Work with me</a>` : ''}<a class="rr-btn rr-btn--secondary" href="#featured">See my brand videos</a></div>
+    <p class="hero__meta">${full(totals.reviews)} reviews · ${statNum(totals.views)} views${cfg.contactEmail ? ` · <a href="${esc(mail)}">${esc(cfg.contactEmail)}</a>` : ''}</p>
   </div>
 ${pitchPlayer()}
-  <div class="stats" aria-label="Channel totals">
-    ${stat('Reviews', full(totals.reviews), totals.reviewsWeek ? `+${totals.reviewsWeek} this week` : '')}
-    ${stat('Total views', statNum(totals.views), wk(totals.viewsWeek))}
-    ${stat('Likes', statNum(totals.likes), wk(totals.likesWeek))}
-    ${stat('Comments', statNum(totals.comments), wk(totals.commentsWeek))}
-  </div>
 </div></section>
 
 ${featuredHtml()}
+${shopHtml()}
 <section class="reviews" id="reviews" aria-labelledby="reviews-title">
   <div class="toolbar"><div class="wrap">
     <h2 id="reviews-title" class="sr-only">Videos</h2>
@@ -559,11 +575,11 @@ function deptChips(current, label = 'Departments') {
 }
 function hubPage() {
   const groups = byCat();
-  const path = [{ name: 'Home', url: '/' }, { name: 'Reviews', url: '/reviews/' }];
+  const path = [{ name: 'Home', url: '/' }, { name: 'Shop my picks', url: '/reviews/' }];
   const body = `${header(false)}
 <main class="page hub"><div class="wrap">
   ${crumbs(path)}
-  <h1>Product reviews</h1>
+  <h1>Shop my picks</h1>
   <p class="hub__lede">Everything here is something we bought, use at home, and filmed. Pick a department or scroll through all of them.</p>
   <label class="rr-field search hub__search" for="hub-q">${icon.search}<span class="sr-only">Search reviews</span><input id="hub-q" type="search" placeholder="Search reviews (product, brand, what it does)" autocomplete="off"></label>
   ${deptChips(null)}
@@ -586,19 +602,40 @@ q.addEventListener('input',run);var p=new URLSearchParams(location.search).get('
   return doc({ title: `Product reviews by department · ${cfg.name}`, description: `Honest, first-hand product reviews from Rob's Revues, grouped by department: ${groups.map((c) => c.name).join(', ')}.`.slice(0, 160), path: '/reviews/', ld, body });
 }
 function catPage(c) {
-  const path = [{ name: 'Home', url: '/' }, { name: 'Reviews', url: '/reviews/' }, { name: c.name, url: `/reviews/${c.id}/` }];
+  const heading = c.heading || `${c.name} reviews`;
+  const path = [{ name: 'Home', url: '/' }, { name: 'Shop my picks', url: '/reviews/' }, { name: c.name, url: `/reviews/${c.id}/` }];
+  const updated = newest(c.list);
+  const pick = (r) => {
+    const w = writeups[r.slug] || {};
+    const g = gallery[r.slug]?.[0];
+    const img = g ? { src: g.src, alt: g.alt || '' } : productImg(r) ? { src: productImg(r), alt: `${relName(r)}, from my video` } : { src: relThumb(r), alt: '' };
+    const buy = r.productUrl ? { name: 'Amazon', url: r.productUrl } : r.retailers[0];
+    return `<li class="pick">
+    <a class="pick__img" href="/reviews/${r.slug}/" tabindex="-1" aria-hidden="true"><img src="${esc(img.src)}" alt="" width="480" height="360" loading="lazy" decoding="async"></a>
+    <div class="pick__body">
+      ${w.owned ? `<p class="pick__owned">${esc(w.owned)}</p>` : ''}
+      <h2 class="pick__name"><a href="/reviews/${r.slug}/">${esc(relName(r))}</a></h2>
+      ${w.verdict ? `<p class="pick__verdict">“${esc(firstSentence(w.verdict))}”</p>` : ''}
+      <div class="pick__cta">${buy ? `<a class="rr-btn rr-btn--primary rr-btn--sm" href="${esc(buy.url)}" rel="sponsored nofollow noopener" target="_blank">See on ${esc(buy.name)}${icon.out}<span class="sr-only"> (affiliate link)</span></a>` : ''}<a class="rr-btn rr-btn--secondary rr-btn--sm" href="/reviews/${r.slug}/">Watch my review</a></div>
+    </div>
+  </li>`;
+  };
   const body = `${header(false)}
-<main class="page hub"><div class="wrap">
+<main class="page hub cat"><div class="wrap">
   ${crumbs(path)}
-  <h1>${esc(c.name)} reviews</h1>
-  ${c.intro ? `<p class="hub__lede">${esc(c.intro)}</p>` : ''}
-  ${deptChips(c.id)}
-  <div class="reviews"><div class="grid">${c.list.map((r, i) => card(r, i)).join('')}</div></div>
+  <div class="cat__head">
+    <h1>${esc(heading)}</h1>
+    ${c.intro ? `<p class="hub__lede">${esc(c.intro)}</p>` : ''}
+    <p class="cat__meta">${c.list.length} product${c.list.length === 1 ? '' : 's'} · updated ${fullDate(updated + 'T12:00:00Z')}</p>
+  </div>
+  <ol class="picks">${c.list.map(pick).join('')}</ol>
+  <p class="rr-disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
+  <div class="cat__more"><h2 class="dept-home__title">Other categories</h2>${deptChips(c.id, 'Other categories')}</div>
 </div></main>
 ${footer()}
 <script>${js}</script>`;
-  const ld = [orgLd, crumbLd(path), { '@type': 'ItemList', name: `${c.name} reviews`, itemListElement: c.list.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/reviews/${r.slug}/`, name: r.title })) }];
-  return doc({ title: `${c.name} reviews · ${cfg.name}`, description: (c.intro ? `${c.intro} ` : '') + `${c.list.length} first-hand reviews from Rob's Revues.`, path: `/reviews/${c.id}/`, ld, body });
+  const ld = [orgLd, crumbLd(path), { '@type': 'ItemList', name: heading, numberOfItems: c.list.length, itemListElement: c.list.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/reviews/${r.slug}/`, name: relName(r) })) }];
+  return doc({ title: `${heading} · ${cfg.name}`, description: (c.intro ? `${c.intro} ` : '') + `${c.list.length} first-hand picks from Rob's Revues, each filmed in our house.`, path: `/reviews/${c.id}/`, ld, body });
 }
 
 // ---------- product button (review pages only) ----------
@@ -618,6 +655,15 @@ function buyBox(r) {
   ${more.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}
   <p class="rr-disclosure">Affiliate link${more.length ? 's' : ''}. I may earn a commission. Photo from my own video.</p>
 </div>`;
+}
+
+// ---------- phone: See on Amazon bar pinned to the bottom ----------
+// Shown on phones only (CSS), and hidden while the page's own buy button is on screen (app.js).
+function buyBar(r) {
+  const buy = r.productUrl ? { name: 'Amazon', url: r.productUrl } : r.retailers[0];
+  if (!buy) return '';
+  const img = productImg(r) || gallery[r.slug]?.[0]?.src;
+  return `<div class="buybar" id="buybar" hidden>${img ? `<img src="${esc(img)}" alt="" width="44" height="44" loading="lazy" decoding="async">` : ''}<span class="buybar__name">${esc(relName(r))}</span><a class="rr-btn rr-btn--primary rr-btn--sm" href="${esc(buy.url)}" rel="sponsored nofollow noopener" target="_blank">See on ${esc(buy.name)}<span class="sr-only"> (affiliate link)</span></a></div>`;
 }
 
 // ---------- other products seen in the video ----------
@@ -724,7 +770,7 @@ function reviewPage(r) {
   // Pages with a written review lead with the full-length video (the watch page Google indexes); others keep the Short first.
   const first = (r.lead && r.platforms.find((x) => x.url.includes(r.lead))) || (w && r.platforms.find((x) => x.kind === 'full')) || r.platforms[0];
   const cat = catOf(r.slug);
-  const pagePath = [{ name: 'Home', url: '/' }, { name: 'Reviews', url: '/reviews/' }, ...(cat.id !== 'more' ? [{ name: cat.name, url: `/reviews/${cat.id}/` }] : []), { name: w?.seoTitle || r.title, url: `/reviews/${r.slug}/` }];
+  const pagePath = [{ name: 'Home', url: '/' }, { name: 'Shop my picks', url: '/reviews/' }, ...(cat.id !== 'more' ? [{ name: cat.name, url: `/reviews/${cat.id}/` }] : []), { name: w?.seoTitle || r.title, url: `/reviews/${r.slug}/` }];
   const desc = sheetData.find((s) => s.slug === r.slug).description;
   const metaDesc = w?.metaDescription || snippet(desc) || `${cfg.name} reviews ${r.title}.`;
   const thumb = r.thumb ? `<img src="${esc(r.thumb)}" alt=""${r.thumbFallback ? ` data-fallback="${esc(r.thumbFallback)}"` : ''}>` : `<span class="rr-thumb__art" style="background:${r.tint}">${esc(r.art)}</span>`;
@@ -741,7 +787,7 @@ function reviewPage(r) {
       <h1>${esc(w?.seoTitle || r.title)}</h1>
       ${statsTable(r)}
       ${buyBox(r)}
-      ${(r.productUrl || r.retailers.length) && !productImg(r) ? `<div style="display:flex;flex-direction:column;gap:8px;max-width:360px">${r.productUrl ? `<a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See on Amazon${icon.out}</a>` : ''}${r.retailers.map((x, i) => `<a class="rr-btn ${!r.productUrl && i === 0 ? 'rr-btn--primary' : 'rr-btn--secondary'}" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}<p class="rr-disclosure" style="margin:0">Affiliate link${r.retailers.length + (r.productUrl ? 1 : 0) > 1 ? 's' : ''}. I may earn a commission.</p></div>` : ''}
+      ${(r.productUrl || r.retailers.length) && !productImg(r) ? `<div class="buy-plain" style="display:flex;flex-direction:column;gap:8px;max-width:360px">${r.productUrl ? `<a class="rr-btn rr-btn--primary" href="${esc(r.productUrl)}" rel="sponsored nofollow noopener" target="_blank">See on Amazon${icon.out}</a>` : ''}${r.retailers.map((x, i) => `<a class="rr-btn ${!r.productUrl && i === 0 ? 'rr-btn--primary' : 'rr-btn--secondary'}" href="${esc(x.url)}" rel="sponsored nofollow noopener" target="_blank">See at ${esc(x.name)}${icon.out}</a>`).join('')}<p class="rr-disclosure" style="margin:0">Affiliate link${r.retailers.length + (r.productUrl ? 1 : 0) > 1 ? 's' : ''}. I may earn a commission.</p></div>` : ''}
       ${alsoHtml(r)}
       ${desc && !w ? `<div class="page__desc">${descHtml(desc)}</div>` : ''}
       <div class="row">${r.platforms.map((x) => `<a class="rr-btn rr-btn--secondary rr-btn--sm" href="${esc(x.url)}" target="_blank" rel="noopener">${x.kind === 'full' ? (r.platforms.filter((y) => y.kind === 'full').length > 1 ? `Watch: ${esc(btnTitle(x.title))}` : 'Watch full review') : `Watch on ${pname(x.platform)}${x.kind === 'short' ? ' Short' : ''}`}</a>`).join('')}</div>
@@ -752,6 +798,7 @@ function reviewPage(r) {
   ${!w && gallery[r.slug]?.length ? `<section class="writeup">${galleryHtml(r)}</section>` : ''}
 </div>
 ${r.noindex ? '' : relatedHtml(r)}</main>
+${buyBar(r)}
 ${footer()}
 <script>${js}</script>`;
   const ld = [
